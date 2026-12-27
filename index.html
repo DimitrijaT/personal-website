@@ -1,198 +1,94 @@
 <!DOCTYPE html>
-<html lang="mk">
+<html lang="en" class="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Димитрија Тимески</title>
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
-    <meta name="viewport" content="width=device-width">
-    <link rel="shortcut icon" href="Images/favicon.ico" type="image/x-icon">
-    <link rel="icon" href="Images/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="index.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito&family=Open+Sans&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
-          rel="stylesheet">
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimitrija Timeski, full-stack developer in Skopje</title>
+<meta name="description" content="Full-stack developer in Skopje working in Flutter, React, Java Spring Boot, Oracle and PostgreSQL. Pharmacy app, web shop and a self-checkout in production.">
+<link rel="canonical" href="https://dimitrijat.github.io/personal-website/">
+<link rel="alternate" hreflang="en" href="https://dimitrijat.github.io/personal-website/"><link rel="alternate" hreflang="mk" href="https://dimitrijat.github.io/personal-website/mk/"><link rel="alternate" hreflang="x-default" href="https://dimitrijat.github.io/personal-website/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://dimitrijat.github.io/personal-website/"><meta property="og:title" content="Dimitrija Timeski, full-stack developer in Skopje"><meta property="og:description" content="Full-stack developer in Skopje working in Flutter, React, Java Spring Boot, Oracle and PostgreSQL. Pharmacy app, web shop and a self-checkout in production."><meta property="og:image" content="https://dimitrijat.github.io/personal-website/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f3a2c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/sofia-sans-latin-wght-normal.woff2">
+<style>@font-face{font-family:Sofia;src:url(assets/fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}@font-face{font-family:Sofia;src:url(assets/fonts/sofia-sans-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:SofiaX;src:url(assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}@font-face{font-family:SofiaX;src:url(assets/fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}:root{color-scheme:light;--vine:#0f3a2c;--deep:#0a2a20;--leaf:#a9cdb4;--mist:#e9f1eb;--ink:#101916;--soft:#4b5a53;--line:#cfd9d2;--index:#e8351f;--pad:max(5vw,20px,(100vw - 1480px)/2);--big:SofiaX,"Arial Narrow",sans-serif}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.55 Sofia,system-ui,sans-serif;overflow-x:clip}img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--index);outline-offset:3px}h1,h2,h3{font-family:var(--big);font-weight:800;line-height:.92;margin:0;text-wrap:balance}h2{font-size:clamp(3rem,6.4vw,5.75rem)}h3{font-size:clamp(2.1rem,3.6vw,3.25rem);line-height:.98}p{margin:0;max-width:60ch;text-wrap:pretty}.wrap{padding-inline:var(--pad)}.band{padding-block:clamp(72px,10vw,150px)}.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--ink);padding:12px 18px;z-index:9}.skip:focus{left:8px;top:8px}.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:#fff;color:var(--deep);font-weight:700;text-decoration:none;border-radius:3px;transition:background .2s}.btn:hover{background:var(--leaf)}.btn.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff8c}.btn.ghost:hover{background:#ffffff1f}.acts{display:flex;flex-wrap:wrap;gap:12px}.hero{background:var(--vine);color:#fff;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46vw);min-height:min(100svh,920px);overflow:clip}.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;gap:28px;align-items:center;padding:14px var(--pad);width:54vw}.top a{text-decoration:none;padding:10px 0;font-weight:500}.top a:hover{text-decoration:underline}.top .lang{margin-left:auto}.hero .say{align-self:end;padding:110px 0 clamp(36px,6vh,72px) var(--pad);position:relative;z-index:2}h1{font-size:clamp(5rem,14.6vw,15.5rem);line-height:.86;letter-spacing:-.018em;margin-right:-16vw;margin-bottom:.24em;font-weight:850}.mk h1{font-size:clamp(4.4rem,12.6vw,13.4rem);line-height:.98}.hero .say p{font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.42;max-width:32ch;margin-bottom:30px}.hero picture,.hero .pic{display:block;height:100%;position:relative}.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;position:absolute;inset:0}.facts{background:var(--deep);color:#fff}.facts ul{list-style:none;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,60px);padding-block:34px}.facts b{display:block;font:800 1.9rem/1 var(--big);margin-bottom:6px}.facts li{color:#d5e4da;line-height:1.4}.focus{background:var(--mist);overflow:clip}.focus header{display:grid;grid-template-columns:1.4fr 1fr;gap:24px 60px;align-items:end}.stage{position:relative;height:clamp(380px,41vw,590px);margin-top:clamp(28px,4vw,56px);perspective:1800px}.plane{--d:0;position:absolute;width:33%;height:74%;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -24px #0a2a2080,0 0 0 1px #0a2a2018;transform:rotateY(-13deg) scale(calc(1 - var(--i)*.035));filter:blur(calc(var(--d)*4.5px));opacity:calc(1 - var(--d)*.13);cursor:pointer;will-change:filter}.plane:nth-child(1){left:0;top:26%;z-index:4}.plane:nth-child(2){left:22.5%;top:15%;z-index:3}.plane:nth-child(3){left:45%;top:6%;z-index:2}.plane:nth-child(4){left:67.5%;top:-2%;z-index:1}.plane img{width:100%;height:100%;object-fit:cover}.plane pre{margin:0;padding:clamp(16px,1.7vw,26px);font:500 clamp(.72rem,1.02vw,1rem)/1.62 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre;height:100%;overflow:hidden;tab-size:2}.plane:nth-child(3){background:var(--vine);color:#e4f0e8}.plane:nth-child(4){background:#0b1613;color:#dbe7e0}.plane i{font-style:normal;color:#b3271a}.plane:nth-child(3) i{color:#9fdcb4}.plane:nth-child(4) i{color:#ff9d8c}.plane u{text-decoration:none;color:#1c6a4c}.plane:nth-child(3) u{color:#ffd9a8}.plane:nth-child(4) u{color:#9fdcb4}.ring{position:relative;height:118px;margin-top:22px;background:#141b18;color:#fff;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:4px;box-shadow:inset 0 14px 18px -8px #fff2,inset 0 -18px 22px -8px #000}.ring:active{cursor:grabbing}.ring:focus-within{outline:3px solid var(--index);outline-offset:3px}.ring::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a100ef2,#0a100e00 26% 74%,#0a100ef2);pointer-events:none}.knurl{position:absolute;inset:54px -1500px 0 -20px;background:repeating-linear-gradient(90deg,#26312c 0 9px,#3a4842 9px 11px,#0c110f 11px 18px);transform:translateX(calc(var(--f)*var(--gap)*-1))}.marks{position:absolute;inset:0 0 auto 50%;height:54px}.marks span{position:absolute;top:13px;transform:translateX(calc(-50% + (var(--i) - var(--f))*var(--gap)));font:700 1.5rem/1.2 var(--big);white-space:nowrap}.needle{position:absolute;left:50%;top:44px;width:4px;margin-left:-2px;height:30px;background:var(--index);z-index:2;border-radius:2px}.ring input{position:absolute;inset:0;opacity:0;pointer-events:none}.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:26px;align-items:start}.layers button{all:unset;cursor:pointer;display:block;padding-top:14px;border-top:3px solid var(--line);transition:border-color .25s}.layers button:focus-visible{outline:3px solid var(--index);outline-offset:4px}.layers button[aria-pressed=true]{border-color:var(--index)}.layers b{font:800 1.7rem/1 var(--big);display:block;margin-bottom:6px}.layers span{display:block;font-size:1.02rem;line-height:1.45;color:var(--soft)}.note{font-size:.95rem;color:var(--soft);margin-top:26px}.case{display:grid;gap:clamp(28px,5vw,84px);align-items:center;margin-top:clamp(56px,8vw,120px)}.case p+p,.case h3+p{margin-top:18px}.case dl,.bg dl{margin:26px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:8px 22px;font-size:1.02rem}dt{color:var(--soft)}dd{margin:0}.c1{grid-template-columns:1.15fr 1fr}.c1 img{width:100%;height:clamp(420px,52vw,700px);object-fit:cover;object-position:50% 6%}.c2{grid-template-columns:1fr minmax(0,430px)}.c3 img{width:100%}.c3 .txt{display:grid;grid-template-columns:1fr 1.1fr;gap:24px 60px;margin-top:-6px}.c3 .txt dl{margin-top:0}.till{background:var(--vine);padding:clamp(28px,4vw,56px) clamp(24px,3.4vw,48px) 0;overflow:hidden}.till ol{list-style:none;margin:0;padding:30px 26px 40px;background:#fff;font-size:1.05rem;box-shadow:0 -10px 40px #0004}.till li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line)}.till li:first-child{display:block;font:800 2rem/1 var(--big);border:0;padding-bottom:16px}.till li:last-child{border:0;font:800 1.7rem/1 var(--big);padding-top:18px;color:var(--index)}.till li span:last-child{text-align:right}.more{margin-top:clamp(64px,8vw,120px)}.more ul{list-style:none;padding:0;margin:26px 0 0;border-top:2px solid var(--ink)}.more li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 7em;gap:6px 32px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}.more b{font:800 1.75rem/1 var(--big)}.more li>span:last-child{display:flex;gap:18px;justify-content:flex-end}.more a{padding:6px 0}.travel{background:var(--deep);color:#fff;overflow:clip}.travel header{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,6vw,100px);align-items:end}.travel header p{color:#d5e4da;margin:24px 0 28px}.travel header img{width:100%;max-width:460px;justify-self:end}.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);padding:clamp(40px,5vw,72px) var(--pad) 22px;margin:0;list-style:none;scrollbar-width:thin;scrollbar-color:var(--leaf) transparent}.strip li{flex:none;width:clamp(230px,21vw,290px);scroll-snap-align:start}.strip img{width:100%;aspect-ratio:.85;object-fit:cover}.scale{display:block;height:22px;margin-top:14px;margin-right:-14px;background:repeating-linear-gradient(90deg,#ffffff80 0 1.5px,transparent 1.5px 12px) 0 100%/100% 10px no-repeat;border-left:4px solid var(--index)}.strip b{font:800 2.1rem/1 var(--big);display:block;margin-top:10px}.strip span.pl{color:#d5e4da}.bg{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(36px,6vw,100px)}.bg h3{font-size:2rem;margin-bottom:16px}.bg section+section{margin-top:52px}.time{list-style:none;margin:0;padding:0}.time li{display:grid;grid-template-columns:10.5em 1fr;gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}.time span{color:var(--soft)}.time b{font-weight:700}.bg dl{margin-top:0;gap:14px 28px;border-top:1px solid var(--line);padding-top:16px}.hire{background:var(--vine);color:#fff}.hire h2{font-size:clamp(4rem,12vw,11.5rem);line-height:.82}.hire p{font-size:1.3rem;margin:28px 0 30px;color:#e2eee6}.mail{display:inline-block;font:700 clamp(1.7rem,4.2vw,3.7rem)/1.1 var(--big);overflow-wrap:anywhere;margin-bottom:34px;text-decoration-color:var(--index);text-decoration-thickness:3px}footer{background:var(--vine);color:#d5e4da;padding-bottom:34px}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid #ffffff38;padding-top:22px}footer .wrap{margin-inline:var(--pad);padding-inline:0}footer a{padding:8px 0}footer span{padding:8px 0;margin-right:auto}@media(max-width:860px){.hero{display:flex;flex-direction:column-reverse;min-height:0}.top{width:100%;color:#fff;background:linear-gradient(#0a2a20d9,#0a2a2000);gap:18px;padding-bottom:36px;padding-top:6px}.hero .pic{height:auto;aspect-ratio:1/1.02;width:100%}.hero .say{padding:0 var(--pad) 44px;margin-top:-13vw;align-self:auto;width:100%}h1,.mk h1{font-size:27vw;margin-right:0}.mk h1{font-size:23.5vw}.hero .say p{max-width:none}.facts ul,.focus header,.c1,.c2,.c3 .txt,.travel header,.bg{grid-template-columns:minmax(0,1fr)}.travel header img{justify-self:start;max-width:300px}.stage{height:104vw;max-height:560px;margin-inline:calc(var(--pad)*-1);transform:translateX(calc(var(--f)*-46vw))}.plane{width:70vw;height:78%}.plane:nth-child(1){left:15vw;top:20%}.plane:nth-child(2){left:61vw;top:14%}.plane:nth-child(3){left:107vw;top:8%}.plane:nth-child(4){left:153vw;top:2%}.plane pre{font-size:min(.74rem,3.05vw)}.layers{grid-template-columns:1fr 1fr;gap:24px 20px}.more li{grid-template-columns:1fr}.more li>span:last-child{justify-content:flex-start}.time li{grid-template-columns:1fr}.c1 img{height:auto;aspect-ratio:4/5}}@media(max-width:420px){.top a.opt{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}@media print{.focus,.travel{display:none}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Dimitrija Timeski", "jobTitle": "Full-stack developer", "url": "https://dimitrijat.github.io/personal-website/", "image": "https://dimitrijat.github.io/personal-website/assets/img/portrait-800.webp", "email": "mailto:dimitrijatimeskidimitrija@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Skopje", "addressCountry": "MK"}, "alumniOf": "Faculty of Computer Science and Engineering, Skopje", "knowsAbout": ["Java", "Spring Boot", "Flutter", "React", "Angular", "Oracle", "PostgreSQL"], "knowsLanguage": ["mk", "en", "de"], "sameAs": ["https://www.linkedin.com/in/dimitrija-timeski-9a48791b9/", "https://github.com/DimitrijaT", "https://www.instagram.com/dimitrijatimeski/"]}</script>
+<script defer src="assets/main.js"></script>
 </head>
 <body>
-
-<header>
-
-    <aside>
-        <i class="material-icons">
-            account_circle
-        </i>
-        <h1>Димитрија Тимески</h1>
-    </aside>
-
-
-    <nav>
-
-        <a href="index.html" id="Selected">Почетна</a>
-        <a href="aboutMe.html">Биографија</a>
-        <a href="projects.html">Проекти</a>
-        <a href="contact.html">Контакт</a>
-        <a href="en/index_en.html" class="languageSwap">
-            <i class="material-icons">
-                language
-            </i>
-            <span>English</span></a>
-
-
-    </nav>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+<nav class="top"><a href="#work">Work</a><a href="#travel">Travel</a><a href="#contact">Contact</a><a class="lang" href="mk/" hreflang="mk" lang="mk">Македонски</a></nav>
+<div class="say"><h1>Dimitrija<br>Timeski</h1><p>Full-stack developer in Skopje. I build the app in the customer’s hand, the service behind it and the database under both.</p><div class="acts"><a class="btn" href="mailto:dimitrijatimeskidimitrija@gmail.com">Email me</a><a class="btn ghost" href="CV.pdf">Download CV</a></div></div>
+<div class="pic"><img src="assets/img/portrait-800.webp" srcset="assets/img/portrait-480.webp 480w, assets/img/portrait-800.webp 800w" sizes="(max-width:860px) 100vw, 46vw" width="800" height="800" alt="Dimitrija Timeski smiling, looking up, under hanging green vines" fetchpriority="high"></div>
 </header>
+<main id="main">
+<div class="facts"><ul class="wrap"><li><b>Self-checkout, in production</b>A checkout app I implemented for Zegin while at Kiimo.</li><li><b>Pharmacy app, in the stores</b>Zegin’s mobile app, on the App Store and Google Play.</li><li><b>Language app, published</b>MKLearner, my thesis project, on the Amazon Appstore.</li></ul></div>
 
-<article id="MainArticle">
-    <figure>
-        <img src="Images/T1.png" alt="Picture of Myself">
-        <figcaption>
-            <h1><span class="smallHeaderIntro">Јас сум</span><br>Димитрија Тимески</h1>
-            <a href="https://finki.ukim.mk/">Студент на Факултетот за Информатички Науки и Компјутерско Инженерство</a>
-            <a id="HireMe" href="contact.html">Контактирај Ме!</a>
-        </figcaption>
-    </figure>
-</article>
+<section class="focus band" style="--f:0;--gap:clamp(150px,24vw,330px)"><div class="wrap">
+<header><h2>Pull any layer into focus</h2><p>Most features cross every layer of a product. Turn the ring to see the four I work in.</p></header>
+<div class="stage"><div class="plane" style="--i:0"><img src="assets/img/zegin-app-900.webp" srcset="assets/img/zegin-app-480.webp 480w, assets/img/zegin-app-900.webp 900w" sizes="(max-width:860px) 70vw, 33vw" width="900" height="935" alt="The Zegin pharmacy app open on a phone at the company’s conference stand" loading="lazy" decoding="async"></div><div class="plane" style="--i:1" aria-hidden="true"><pre><i>function</i> <u>Basket</u>({ items }) {
+  <i>const</i> total = useTotal(items);
 
+  <i>return</i> (
+    &lt;<u>Panel</u>&gt;
+      {items.map(item =&gt; (
+        &lt;<u>Line</u> key={item.id}
+              {...item} /&gt;
+      ))}
+      &lt;<u>Pay</u> amount={total} /&gt;
+    &lt;/<u>Panel</u>&gt;
+  );
+}</pre></div><div class="plane" style="--i:2" aria-hidden="true"><pre><i>@RestController</i>
+<i>class</i> <u>CheckoutController</u> {
 
-<section>
-    <article>
-        <div class="alignIcon">
-            <i class="material-icons">
-                person
-            </i>
-            <h2>За Мене</h2>
-        </div>
+  <i>private final</i> Checkout till;
 
+  <i>@PostMapping</i>(<u>"/orders"</u>)
+  Receipt pay(<i>@Valid @RequestBody</i>
+              Basket basket) {
+    <i>return</i> till.complete(basket);
+  }
+}</pre></div><div class="plane" style="--i:3" aria-hidden="true"><pre><i>SELECT</i> p.name,
+       s.quantity
+<i>FROM</i>   product p
+<i>JOIN</i>   stock s
+  <i>ON</i>   s.product_id = p.id
+<i>WHERE</i>  p.barcode = <u>:barcode</u>
+  <i>AND</i>  s.quantity &gt; 0
+<i>FOR UPDATE OF</i> s.quantity;</pre></div></div>
+<div class="ring"><div class="knurl"></div><div class="marks" aria-hidden="true"><span style="--i:0">Phone</span><span style="--i:1">Interface</span><span style="--i:2">Service</span><span style="--i:3">Database</span></div><div class="needle"></div><input type="range" min="0" max="3" step="1" value="0" aria-label="Focus distance"></div>
+<div class="layers"><button type="button" aria-pressed="true"><b>Phone</b><span>Flutter. Zegin’s customer app and a mobile admin dashboard.</span></button><button type="button" aria-pressed="false"><b>Interface</b><span>React and Angular. Web shop and internal business tools.</span></button><button type="button" aria-pressed="false"><b>Service</b><span>Java and Spring Boot. REST APIs, onion architecture, JUnit.</span></button><button type="button" aria-pressed="false"><b>Database</b><span>Oracle and PostgreSQL. The schemas and queries underneath.</span></button></div>
+<p class="note">The code on the planes is written for this page. It is not client source.</p>
+</div></section>
 
-        <p class="centerP">Имам амбиција и ентузиазам за градење на кариера во овој сектор. Гарантирам дека ќе дадам се од себе за да ја
-            надминам дадената задача со која ќе се соочам. 🙂</p>
-    </article>
+<section class="band" id="work"><div class="wrap">
+<h2>Work people use</h2>
+<article class="case c1"><img src="assets/img/zegin-banner-800.webp" srcset="assets/img/zegin-banner-480.webp 480w, assets/img/zegin-banner-800.webp 800w" sizes="(max-width:860px) 90vw, 48vw" width="800" height="1389" alt="Zegin’s stand banner promoting the mobile app, with App Store and Google Play badges" loading="lazy" decoding="async"><div><h3>Zegin: the pharmacy app, web shop and admin dashboard</h3><p>At the pharmacy company Zegin I develop and maintain the mobile app and the e-commerce platform. I also design and build internal applications, including a mobile admin dashboard.</p><p>In November 2026 we presented the app at the E-commerce Conference in Skopje, where I showed it to visitors and collected their feedback.</p><dl><dt>When</dt><dd>February 2026 to present</dd><dt>Built with</dt><dd>Flutter, React, Java Spring Boot, Oracle, PostgreSQL</dd></dl></div></article>
+<article class="case c2"><div><h3>Kiimo: a self-checkout that went live</h3><p>Kiimo was Zegin’s outsourcing partner. I implemented a self-checkout application there that was put into production.</p><p>Alongside it I maintained, refactored and extended the existing applications, and collected feedback directly from the client.</p><dl><dt>When</dt><dd>July 2024 to December 2025</dd></dl></div><div class="till"><ol><li>Self-checkout</li><li><span>Interface</span><span>React, Angular</span></li><li><span>Service</span><span>Java Spring Boot</span></li><li><span>Database</span><span>Oracle SQL</span></li><li><span>Status</span><span>In production</span></li></ol></div></article>
+<article class="case c3"><img src="assets/img/mklearner-1400.webp" srcset="assets/img/mklearner-720.webp 720w, assets/img/mklearner-1400.webp 1400w" sizes="(max-width:1360px) 90vw, 1240px" width="1400" height="815" alt="Dimitrija presenting MKLearner on a projector at his thesis defence" loading="lazy" decoding="async"><div class="txt"><h3>MKLearner: Macedonian, taught by a phone</h3><div><p>Macedonian is often missing from the big language apps. For my degree thesis I built one that teaches it, with a level map, daily streaks, a leaderboard and quizzes generated through the OpenAI API.</p><p><a href="https://www.amazon.com/Dimitrija-MKLearner/dp/B0CX4DWKSR">See it on the Amazon Appstore</a></p><br><dl><dt>When</dt><dd>Thesis defended December 2024</dd><dt>Built with</dt><dd>Flutter, Firebase, Python, OpenAI API</dd></dl></div></div></article>
+<div class="more"><h3>Smaller projects</h3><ul><li><b>Urban Nest</b><span>Marketplace for reselling furniture between people. Python, Django, Bootstrap.</span><span><a href="https://dimitrija.pythonanywhere.com/" aria-label="Live: Urban Nest">Live</a><a href="https://github.com/DimitrijaT/urban-nest" aria-label="Code: Urban Nest">Code</a></span></li><li><b>PulseEco Forecaster</b><span>Air pollution forecasts as a web app. Python, Streamlit.</span><span><a href="https://air-forecasting-app.streamlit.app/" aria-label="Live: PulseEco Forecaster">Live</a><a href="https://github.com/DimitrijaT/eestec-challenge" aria-label="Code: PulseEco Forecaster">Code</a></span></li><li><b>Food price prediction</b><span>Machine learning models for food prices, in collaboration with the FAO of the United Nations. Python.</span><span></span></li><li><b>Online IT Store</b><span>Computer and tech shop. C#, ASP.NET, Bootstrap.</span><span><a href="https://github.com/DimitrijaT/online-it-store" aria-label="Code: Online IT Store">Code</a></span></li><li><b>Galaxy Invaders</b><span>An arcade shooter that runs in the browser. JavaScript.</span><span><a href="https://dimitrijat.github.io/galaxy-invaders" aria-label="Play: Galaxy Invaders">Play</a></span></li></ul></div>
+</div></section>
 
-    <article>
-        <div class="alignIcon">
-            <i class="material-icons">
-                interests
-            </i>
-            <h2> Професии</h2>
-        </div>
-        <ul>
-            <li>
-                Mobile App Developer
-            </li>
-            <li>
-                Web Developer
-            </li>
-            <li>
-                Video Game Developer
-            </li>
-            <li>
-                Project Manager
-            </li>
-            <li>
-                Entrepreneur
-            </li>
-        </ul>
-    </article>
-
-    <article>
-        <div class="alignIcon">
-            <i class="material-icons">
-                school
-            </i>
-            <h2> Образование</h2>
-        </div>
-        <ul>
-            <li>
-                Студент на факултетот за информатички науки и компјутерско инженерство, насока Примена на информациски
-                технологии
-            </li>
-            <li>
-                Електротехничар за компјутерска техника и автоматика, насока Компјутерска техника и автоматика
-            </li>
-
-        </ul>
-    </article>
+<section class="travel band" id="travel">
+<div class="wrap"><header><div><h2>Focus, further out</h2><p>When I’m not building software I travel with a camera. These are in order of distance from home, the way a lens is marked: nearest first, infinity last.</p><a class="btn ghost" href="https://www.instagram.com/dimitrijatimeski/">More on Instagram</a></div><img src="assets/travel/camera.webp" width="352" height="344" alt="Dimitrija photographing snowy mountains and a winding lake" loading="lazy" decoding="async"></header></div>
+<ul class="strip" tabindex="0" aria-label="Travel photos by distance from Skopje"><li><img src="assets/travel/dubrovnik-bay.webp" width="353" height="415" alt="A small bay between two stone fortresses in Dubrovnik" loading="lazy" decoding="async"><span class="scale"></span><b>280 km</b><span class="pl">Dubrovnik</span></li><li><img src="assets/travel/dubrovnik-above.webp" width="353" height="415" alt="Dimitrija photographing the old town of Dubrovnik from the hillside above it" loading="lazy" decoding="async"><span class="scale"></span><b>280 km</b><span class="pl">Dubrovnik</span></li><li><img src="assets/travel/budapest-basilica.webp" width="353" height="415" alt="The dome of St. Stephen&#x27;s Basilica in Budapest" loading="lazy" decoding="async"><span class="scale"></span><b>640 km</b><span class="pl">Budapest</span></li><li><img src="assets/travel/budapest-bastion.webp" width="353" height="416" alt="Fisherman&#x27;s Bastion in Budapest seen through a stone arch" loading="lazy" decoding="async"><span class="scale"></span><b>640 km</b><span class="pl">Budapest</span></li><li><img src="assets/travel/bratislava-bridge.webp" width="352" height="282" alt="The UFO tower on the SNP bridge in Bratislava" loading="lazy" decoding="async"><span class="scale"></span><b>760 km</b><span class="pl">Bratislava</span></li><li><img src="assets/travel/bratislava.webp" width="352" height="415" alt="Michael&#x27;s Gate and its green tower in Bratislava" loading="lazy" decoding="async"><span class="scale"></span><b>760 km</b><span class="pl">Bratislava</span></li><li><img src="assets/travel/devin.webp" width="353" height="414" alt="The Maiden Tower of Devín Castle above the river" loading="lazy" decoding="async"><span class="scale"></span><b>770 km</b><span class="pl">Devín</span></li><li><img src="assets/travel/vienna-schonbrunn.webp" width="353" height="415" alt="The Neptune Fountain and Gloriette at Schönbrunn, Vienna" loading="lazy" decoding="async"><span class="scale"></span><b>800 km</b><span class="pl">Vienna</span></li><li><img src="assets/travel/vienna-parliament.webp" width="353" height="415" alt="The Austrian Parliament at night, blurred by camera movement" loading="lazy" decoding="async"><span class="scale"></span><b>800 km</b><span class="pl">Vienna</span></li><li><img src="assets/travel/venice.webp" width="353" height="282" alt="Gondolas in a narrow canal in Venice" loading="lazy" decoding="async"><span class="scale"></span><b>820 km</b><span class="pl">Venice</span></li><li><img src="assets/travel/hallstatt.webp" width="353" height="415" alt="The church spire in Hallstatt under low cloud" loading="lazy" decoding="async"><span class="scale"></span><b>870 km</b><span class="pl">Hallstatt</span></li><li><img src="assets/travel/malta-street.webp" width="353" height="415" alt="Pink shutters on a stone street corner in Malta" loading="lazy" decoding="async"><span class="scale"></span><b>900 km</b><span class="pl">Malta</span></li><li><img src="assets/travel/malta-harbour.webp" width="353" height="415" alt="Painted wooden fishing boats in a harbour in Malta" loading="lazy" decoding="async"><span class="scale"></span><b>910 km</b><span class="pl">Malta</span></li><li><img src="assets/travel/munich.webp" width="352" height="415" alt="The New Town Hall in Munich against a deep blue sky" loading="lazy" decoding="async"><span class="scale"></span><b>1030 km</b><span class="pl">Munich</span></li><li><img src="assets/travel/prague.webp" width="325" height="416" alt="Týn Church in Prague on a rainy day, with a black umbrella" loading="lazy" decoding="async"><span class="scale"></span><b>1050 km</b><span class="pl">Prague</span></li><li><img src="assets/travel/monochrome.webp" width="352" height="414" alt="Four black and white strips: a zebra crossing, birds, stars and the Moon" loading="lazy" decoding="async"><span class="scale"></span><b>∞</b><span class="pl">The Moon</span></li></ul>
 </section>
 
-<article>
-    <div class="alignIcon alignIconCenter">
-        <i class="material-icons">
-            code
-        </i>
-        <h2>Вештини</h2>
-    </div>
+<section class="band"><div class="wrap bg">
+<h2>Background</h2>
+<div><section><h3>Experience and education</h3><ul class="time"><li><span>February 2026 to present</span><div><b>Zegin</b><br>Software programmer</div></li><li><span>July 2024 to December 2025</span><div><b>Kiimo</b><br>Full-stack software developer</div></li><li><span>2020 to 2024</span><div><b>Faculty of Computer Science and Engineering, Skopje</b><br>BSc in computer science and engineering, Application of Information Technologies. Average grade 8.92 out of 10.</div></li><li><span>2015 to 2019</span><div><b>SETU “Mihajlo Pupin”, Skopje</b><br>Electrical technician, computer technology and automation</div></li></ul></section>
+<section><h3>Tools</h3><dl><dt>Backend</dt><dd>Java, Spring Boot</dd><dt>Mobile</dt><dd>Flutter, Dart</dd><dt>Web</dt><dd>React, MUI, Angular</dd><dt>Data</dt><dd>Oracle, PL/SQL, PostgreSQL</dd><dt>Testing</dt><dd>JUnit, Selenium</dd><dt>Delivery</dt><dd>Docker, Jenkins, GitHub Actions</dd><dt>Design</dt><dd>Figma, Excalidraw</dd></dl></section>
+<section><h3>Languages</h3><dl><dt>Macedonian</dt><dd>Native</dd><dt>English</dt><dd>C2</dd><dt>German</dt><dd>B1</dd></dl></section></div>
+</div></section>
 
-    <div class="flexContainer">
-        <div>
-            <img src="Images/ProgLang/c.png" alt="c_icon">
-<!--            C-->
-        </div>
-
-        <div>
-            <img src="Images/ProgLang/cpp.png" alt="cpp_icon">
-<!--            C++-->
-        </div>
-
-        <div>
-            <img src="Images/ProgLang/html.png" alt="html_icon">
-<!--            HTML-->
-        </div>
-
-        <div>
-            <img src="Images/ProgLang/css-3.png" alt="css_icon">
-<!--            CSS-->
-        </div>
-
-        <div>
-            <img src="Images/ProgLang/javascript.png" alt="javascript_icon">
-<!--            Javascript-->
-        </div>
-
-        <div>
-            <img src="Images/ProgLang/python.png" alt="python_icon">
-<!--            Python-->
-        </div>
-
-        <div>
-            <img src="Images/ProgLang/sql-server.png" alt="sql_icon">
-<!--            SQL-->
-        </div>
-
-        <div>
-            <img src="Images/ProgLang/csharp.png" alt="csharp_icon">
-<!--            C#-->
-        </div>
-
-        <div>
-            <img src="Images/ProgLang/java.png" alt="csharp_icon">
-<!--            Java-->
-        </div>
-
-        <div>
-            <img src="Images/ProgLang/flutter.png" alt="csharp_icon">
-<!--            Flutter-->
-        </div>
-    </div>
-</article>
-
-
-<div>
-    <footer>
-        <p>Димитрија Тимески &copy;ФИНКИ 2021</p>   <a href="#" onclick="playSound()"> <i class="material-icons">
-        expand_less
-    </i></a>
-    </footer>
-
-</div>
-
-<script src="JS.js"></script>
-
-<!--
-<iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ?&autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
--->
-
+<section class="hire band" id="contact"><div class="wrap">
+<h2>Building something? Write to me.</h2><p>Tell me what you’re building and which layer needs work. English, Macedonian or German all work.</p>
+<a class="mail" href="mailto:dimitrijatimeskidimitrija@gmail.com">dimitrijatimeskidimitrija<wbr>@gmail.com</a>
+<div class="acts"><a class="btn" href="https://www.linkedin.com/in/dimitrija-timeski-9a48791b9/">LinkedIn</a><a class="btn ghost" href="CV.pdf">Download CV</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Dimitrija Timeski</span><a href="https://www.linkedin.com/in/dimitrija-timeski-9a48791b9/">LinkedIn</a><a href="https://github.com/DimitrijaT">GitHub</a><a href="https://www.instagram.com/dimitrijatimeski/">Instagram</a></div></footer>
 </body>
 </html>
