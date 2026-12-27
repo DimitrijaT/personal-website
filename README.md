@@ -25,7 +25,9 @@ Save the new photo as a lossy WebP under the same file name, then run `python3 s
 | Portrait (square, light background, face near the centre) | `assets/img/portrait-480.webp`, `portrait-800.webp` | 480 and 800 px |
 | Zegin app | `assets/img/zegin-app-480.webp`, `zegin-app-900.webp` | 480 and 900 px |
 | Zegin banner | `assets/img/zegin-banner-480.webp`, `zegin-banner-800.webp` | 480 and 800 px |
-| Small photo band | the names in `PHOTOS`, in `assets/travel/` | about 600 px |
+| Travel photos (3:4) | `assets/travel/NAME-640.webp`, `NAME-1280.webp`, for each name in `PHOTOS` | 640 and 1280 px |
+
+Remove the metadata from phone photos before you add them: it can include the GPS position.
 
 The portrait is turned into dots in the browser. The share image, `assets/img/og.jpg`, is a screenshot and has to be retaken by hand.
 

@@ -18,13 +18,21 @@ GITHUB = "https://github.com/DimitrijaT"
 INSTAGRAM = "https://www.instagram.com/dimitrijatimeski/"
 APPSTORE = "https://www.amazon.com/Dimitrija-MKLearner/dp/B0CX4DWKSR"
 
-# Photos in the small band near the end: file in assets/travel, English alt, Macedonian alt
+# Photos near the end: files in assets/travel as NAME-640.webp and NAME-1280.webp (3:4),
+# then caption and alt text in English and in Macedonian
 PHOTOS = [
-    ("camera", "Dimitrija photographing snowy mountains and a winding lake", "Димитрија фотографира снежни планини и езеро"),
-    ("dubrovnik-above", "The old town of Dubrovnik from the hillside above it", "Стариот град Дубровник од ридот над него"),
-    ("prague", "Týn Church in Prague on a rainy day", "Тинската црква во Прага на дождлив ден"),
-    ("budapest-bastion", "Fisherman's Bastion in Budapest through a stone arch", "Рибарската тврдина во Будимпешта низ камен лак"),
-    ("hallstatt", "The church spire in Hallstatt under low cloud", "Црковната камбанарија во Халштат под ниски облаци"),
+    ("budapest-chain-bridge", ("Budapest, 2025", "Dimitrija on the Chain Bridge in Budapest at dusk, with the lamps lit"), ("Будимпешта, 2025", "Димитрија на Синџирскиот мост во Будимпешта на самрак, со запалени светилки")),
+    ("dubrovnik", ("Dubrovnik, 2025", "Dimitrija on the city walls above the red roofs of Dubrovnik"), ("Дубровник, 2025", "Димитрија на ѕидините над црвените покриви на Дубровник")),
+    ("hallstatt-village", ("Hallstatt, 2025", "Dimitrija in front of the wooden houses and mountains of Hallstatt"), ("Халштат, 2025", "Димитрија пред дрвените куќи и планините во Халштат")),
+    ("ohrid-bay", ("Lake Ohrid, 2025", "Dimitrija above a turquoise bay on Lake Ohrid"), ("Охридско Езеро, 2025", "Димитрија над тиркизен залив на Охридското Езеро")),
+    ("vienna", ("Vienna, 2025", "Dimitrija in a flat cap at night, with the Austrian parliament blurred behind"), ("Виена, 2025", "Димитрија со капа ноќе, со заматениот австриски парламент зад него")),
+    ("skopje", ("Skopje, 2026", "Dimitrija on Mount Vodno with Skopje below"), ("Скопје, 2026", "Димитрија на Водно, со Скопје под него")),
+    ("prague-old-town", ("Prague, 2025", "Dimitrija with a black umbrella in front of Týn Church in Prague"), ("Прага, 2025", "Димитрија со црн чадор пред Тинската црква во Прага")),
+    ("bratislava-cathedral", ("Bratislava, 2026", "Dimitrija in front of the green and gold spire of St. Martin’s Cathedral in Bratislava"), ("Братислава, 2026", "Димитрија пред зелено-златната камбанарија на катедралата Свети Мартин во Братислава")),
+    ("matka", ("Matka, 2026", "Dimitrija with his arms crossed by the river at Matka, below green mountains"), ("Матка, 2026", "Димитрија со прекрстени раце крај реката на Матка, под зелени планини")),
+    ("snowy-forest", ("Near Skopje, 2026", "Dimitrija smiling in a checked jacket and scarf in a snowy forest"), ("Крај Скопје, 2026", "Димитрија насмеан, со карирана јакна и шал, во снежна шума")),
+    ("bratislava-bridge", ("Bratislava, 2026", "Dimitrija above Bratislava, with the tower of the UFO bridge behind"), ("Братислава, 2026", "Димитрија над Братислава, со кулата на мостот НЛО зад него")),
+    ("winter-sun", ("Skopje, 2026", "Dimitrija laughing in a green sweatshirt in the winter sun"), ("Скопје, 2026", "Димитрија се смее во зелен дуксер на зимско сонце")),
 ]
 
 T = {
@@ -126,9 +134,10 @@ def page(lang):
         srcset = ", ".join(f"{A}/img/{name}-{x}.webp {webp_size(ROOT / f'assets/img/{name}-{x}.webp')[0]}w" for x in widths)
         return f'<img src="{A}/img/{name}-{widths[-1]}.webp" srcset="{srcset}" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}" {extra}>'
 
-    def photo(name, alt):
-        w, h = webp_size(ROOT / f"assets/travel/{name}.webp")
-        return f'<li><img src="{A}/travel/{name}.webp" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async"></li>'
+    def photo(name, cap, alt):
+        w, h = webp_size(ROOT / f"assets/travel/{name}-1280.webp")
+        srcset = ", ".join(f"{A}/travel/{name}-{x}.webp {x}w" for x in (640, 1280))
+        return f'<li><figure><img src="{A}/travel/{name}-1280.webp" srcset="{srcset}" sizes="(max-width:860px) 46vw, 23vw" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async"><figcaption>{e(cap)}</figcaption></figure></li>'
 
     paras = lambda ps: "".join(f"<p>{e(p)}</p>" for p in ps)
     dl = lambda rows: "<dl>" + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in rows) + "</dl>"
@@ -190,7 +199,7 @@ def page(lang):
 <div class="learn"><h3>{t["learn"][0]}</h3><ul>{"".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in t["learn"][1])}</ul></div>
 </div></section>
 
-<section class="wrap"><div class="off"><div><h3>{t["oh"]}</h3><p>{t["op"]} <a href="{INSTAGRAM}">{t["insta"]}</a></p></div><ul>{"".join(photo(f, a if en else b) for f, a, b in PHOTOS)}</ul></div></section>
+<section class="wrap"><div class="off"><div class="offh"><h2>{t["oh"]}</h2><p class="lede">{t["op"]} <a href="{INSTAGRAM}">{t["insta"]}</a></p></div><ul>{"".join(photo(f, *(a if en else b)) for f, a, b in PHOTOS)}</ul></div></section>
 
 {edge("white", "red")}
 <section class="hire red" id="contact"><div class="wrap band" style="padding-bottom:40px">
