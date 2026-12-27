@@ -70,7 +70,7 @@ h1{position:absolute;left:var(--pad);right:0;bottom:clamp(18px,3.4vh,40px);color
 .two canvas{width:100%;height:clamp(300px,31vw,480px);margin-bottom:22px}
 .two p{margin-top:10px}
 .two .acts{gap:22px;margin-top:12px;font-weight:700}
-.learn{display:grid;grid-template-columns:1fr 2fr;gap:24px 72px;margin-top:clamp(52px,7vw,110px);padding-top:26px;border-top:3px solid var(--ink)}
+.learn{display:grid;grid-template-columns:1fr 2fr;gap:24px 72px;margin-top:52px;padding-top:28px;border-top:2px solid var(--ink)}
 .learn ul{columns:2;column-gap:48px}.learn li{break-inside:avoid;padding-bottom:18px}.learn b{display:block}
 
 /* production work */
@@ -95,7 +95,7 @@ h1{position:absolute;left:var(--pad);right:0;bottom:clamp(18px,3.4vh,40px);color
 .rows span:last-child{display:flex;gap:22px;justify-content:flex-end}
 .rows a{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:.22em;padding:8px 0}
 .rows a:hover{text-decoration-thickness:3px}.rows a:focus-visible{outline:3px solid var(--ink)}
-.rows{margin-top:32px}
+.rows{margin-top:26px}.also{margin-top:clamp(56px,7vw,110px)}
 
 /* background */
 .bg{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(44px,6vw,110px);margin-top:clamp(40px,5vw,76px)}

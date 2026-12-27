@@ -7,7 +7,7 @@ Source of https://dimitrijat.github.io/personal-website/. Plain HTML, CSS and Ja
 - Text in English and Macedonian, projects and photos: `src/build.py`
 - Styles: `src/style.css`, inlined into each page
 - Dot portrait, air and wheat drawings: `assets/main.js`
-- Letter reader: `assets/net.js`
+- Letter reader, built with Claude: `assets/net.js`
 
 `index.html`, `mk/index.html`, `404.html`, `sitemap.xml` and the redirect pages are generated, so do not edit them by hand:
 
