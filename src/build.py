@@ -31,15 +31,11 @@ T = {
 "en": dict(
     name=("Dimitrija", "Timeski"),
     title="Dimitrija Timeski, full-stack developer",
-    desc="Full-stack developer in Skopje working in Flutter, React, Java Spring Boot, Oracle and PostgreSQL, with AI tools like Claude in the daily workflow.",
-    nav=[("#work", "Work"), ("#ai", "AI"), ("#background", "Background"), ("#contact", "Contact")], other="Македонски", skip="Skip to content",
-    lead="Full-stack developer in Skopje. I build mobile and web products end to end, and I use AI tools like Claude every day to do it.",
+    desc="Full-stack developer in Skopje working in Flutter, React, Java Spring Boot, Oracle and PostgreSQL. Pharmacy app, web shop and a self-checkout in production.",
+    nav=[("#work", "Work"), ("#background", "Background"), ("#contact", "Contact")], other="Македонски", skip="Skip to content",
+    lead="Full-stack developer in Skopje. I build mobile and web products end to end, from the database to the screen.",
     email="Email me", cv="Download CV", portrait="Portrait of Dimitrija Timeski, smiling and looking up",
-    ai=("How I use AI", "Claude is part of my daily development work. It takes on a lot of the typing. The decisions stay with me.", [
-        ("Plan", "I explain the problem and its limits, and work through the approach with Claude before any code is written."),
-        ("Build", "Claude Code drafts the code inside the structure I’ve chosen. I steer it as it goes."),
-        ("Review", "I check what comes back and send it back when it’s wrong. Nothing stays just because AI wrote it."),
-        ("Ship", "Changes go through a pull request, and I decide what gets merged.")]),
+    ai=("AI helps me get things done faster.", "I use ChatGPT, Claude and Gemini in my day-to-day work."),
     thesis=("Degree thesis", "MKLearner", "A mobile app that teaches Macedonian, with quizzes generated through the OpenAI API. Flutter, Firebase, Python. Defended December 2024.", "On the Amazon Appstore"),
     learn=("Courses and certificates", [("Generative AI", "EESTech Challenge certificate"), ("Deep learning", "Course in TensorFlow and PyTorch"), ("Big data in Python", "HPC.mk certificate, 2023"), ("Hadoop, Spark and Flink", "Courses in Map/Reduce and stream processing")]),
     wh="In production",
@@ -48,7 +44,7 @@ T = {
     till=("Vitamin C", "Plasters", "Sun cream", "Total", "Drawing, not the real interface", "A drawing of a self-checkout till scanning a box and printing a receipt"),
     bh="Background", eh="Experience and education",
     time=[("February 2026 to present", "Zegin", "Software programmer"), ("July 2024 to December 2025", "Kiimo", "Full-stack software developer"), ("2020 to 2024", "Faculty of Computer Science and Engineering, Skopje", "BSc, Application of Information Technologies. Average grade 8.92 out of 10."), ("2015 to 2019", "SETU “Mihajlo Pupin”, Skopje", "Electrical technician, computer technology and automation")],
-    sh="Tools", tools=[("Backend", "Java Spring Boot, C# .NET, Python Django"), ("Mobile", "Flutter, Kotlin"), ("Web", "React, Angular, MUI, Tailwind"), ("Databases", "Oracle, PL/SQL, PostgreSQL"), ("Architecture", "Onion, MVC, REST"), ("Testing", "JUnit, Selenium"), ("Delivery", "Docker, Jenkins, GitHub Actions"), ("Design", "Figma, Excalidraw"), ("AI", "Claude, Claude Code, OpenAI API")],
+    sh="Tools", tools=[("Backend", "Java Spring Boot, C# .NET, Python Django"), ("Mobile", "Flutter, Kotlin"), ("Web", "React, Angular, MUI, Tailwind"), ("Databases", "Oracle, PL/SQL, PostgreSQL"), ("Architecture", "Onion, MVC, REST"), ("Testing", "JUnit, Selenium"), ("Delivery", "Docker, Jenkins, GitHub Actions"), ("Design", "Figma, Excalidraw"), ("AI", "ChatGPT, Claude, Gemini")],
     lh="Languages", langs=[("Macedonian", "Native"), ("English", "C2"), ("German", "B1")],
     oh="Away from the desk", op="I travel with a camera.", insta="Photos on Instagram",
     hh=("Building something?", "Write to me."), hp="Tell me what you’re making and where it’s stuck. English, Macedonian or German all work.",
@@ -56,15 +52,11 @@ T = {
 "mk": dict(
     name=("Димитрија", "Тимески"),
     title="Димитрија Тимески, full-stack програмер",
-    desc="Full-stack програмер во Скопје: Flutter, React, Java Spring Boot, Oracle и PostgreSQL, со AI алатки како Claude во секојдневната работа.",
-    nav=[("#work", "Работа"), ("#ai", "AI"), ("#background", "Биографија"), ("#contact", "Контакт")], other="English", skip="Оди на содржината",
-    lead="Full-stack програмер од Скопје. Градам мобилни и веб-производи од почеток до крај, и секој ден користам AI алатки како Claude.",
+    desc="Full-stack програмер во Скопје: Flutter, React, Java Spring Boot, Oracle и PostgreSQL. Аптекарска апликација, веб-продавница и самонаплата во продукција.",
+    nav=[("#work", "Работа"), ("#background", "Биографија"), ("#contact", "Контакт")], other="English", skip="Оди на содржината",
+    lead="Full-stack програмер од Скопје. Градам мобилни и веб-производи од почеток до крај, од базата до екранот.",
     email="Пиши ми", cv="Преземи CV", portrait="Портрет на Димитрија Тимески, насмеан, гледа нагоре",
-    ai=("Како користам AI", "Claude е дел од мојата секојдневна работа како програмер. Презема голем дел од пишувањето. Одлуките остануваат мои.", [
-        ("Планирање", "Го објаснувам проблемот и ограничувањата и го разработувам пристапот со Claude пред да се напише код."),
-        ("Изработка", "Claude Code го пишува кодот во структурата што сум ја избрал. Јас го насочувам во текот на работата."),
-        ("Проверка", "Го проверувам резултатот и го враќам кога не е добар. Ништо не останува само затоа што го напишала AI."),
-        ("Објавување", "Промените одат преку pull request, а јас одлучувам што се спојува.")]),
+    ai=("Со AI побрзо ја завршувам работата.", "Секојдневно користам ChatGPT, Claude и Gemini."),
     thesis=("Дипломска работа", "MKLearner", "Мобилна апликација што учи македонски, со квизови генерирани преку OpenAI API. Flutter, Firebase, Python. Одбранета во декември 2024.", "На Amazon Appstore"),
     learn=("Курсеви и сертификати", [("Генеративна AI", "Сертификат од EESTech Challenge"), ("Длабоко учење", "Курс со TensorFlow и PyTorch"), ("Големи податоци во Python", "Сертификат од HPC.mk, 2023"), ("Hadoop, Spark и Flink", "Курсеви за Map/Reduce и проточни податоци")]),
     wh="Во продукција",
@@ -73,7 +65,7 @@ T = {
     till=("Витамин Ц", "Фластери", "Крема", "Вкупно", "Цртеж, не вистинскиот интерфејс", "Цртеж на каса за самонаплата што скенира кутија и печати сметка"),
     bh="Биографија", eh="Искуство и образование",
     time=[("Февруари 2026 до денес", "Зегин", "Програмер"), ("Јули 2024 до декември 2025", "Kiimo", "Full-stack програмер"), ("2020 до 2024", "Факултет за информатички науки и компјутерско инженерство, Скопје", "Дипломиран инженер, Примена на информациски технологии. Просек 8,92 од 10."), ("2015 до 2019", "СЕТУ „Михајло Пупин“, Скопје", "Електротехничар за компјутерска техника и автоматика")],
-    sh="Алатки", tools=[("Бекенд", "Java Spring Boot, C# .NET, Python Django"), ("Мобилно", "Flutter, Kotlin"), ("Веб", "React, Angular, MUI, Tailwind"), ("Бази", "Oracle, PL/SQL, PostgreSQL"), ("Архитектура", "Onion, MVC, REST"), ("Тестирање", "JUnit, Selenium"), ("Испорака", "Docker, Jenkins, GitHub Actions"), ("Дизајн", "Figma, Excalidraw"), ("AI", "Claude, Claude Code, OpenAI API")],
+    sh="Алатки", tools=[("Бекенд", "Java Spring Boot, C# .NET, Python Django"), ("Мобилно", "Flutter, Kotlin"), ("Веб", "React, Angular, MUI, Tailwind"), ("Бази", "Oracle, PL/SQL, PostgreSQL"), ("Архитектура", "Onion, MVC, REST"), ("Тестирање", "JUnit, Selenium"), ("Испорака", "Docker, Jenkins, GitHub Actions"), ("Дизајн", "Figma, Excalidraw"), ("AI", "ChatGPT, Claude, Gemini")],
     lh="Јазици", langs=[("Македонски", "Мајчин"), ("Англиски", "C2"), ("Германски", "B1")],
     oh="Надвор од работа", op="Патувам со фотоапарат.", insta="Фотографии на Instagram",
     hh=("Градите нешто?", "Пишете ми."), hp="Кажете ми што правите и каде е заглавено. Може на македонски, англиски или германски.",
@@ -95,20 +87,11 @@ def edge(a, b):
     return f'<div class="edge" aria-hidden="true" style="background:{",".join(dots)},var(--{a})"></div>'
 
 
-def stage(n):
-    """The sign </> in dots at one of four stages: outlined, half filled, checked, finished."""
+def sign():
+    """The sign </> drawn in dots."""
     on = {(x + d, y) for y in range(9) for x in (abs(y - 4), 11 - y // 2, 18 - abs(y - 4)) for d in (0, 1)}
-    faults = {(1, 4), (10, 2), (18, 5)}
-    dots = []
-    for y in range(9):
-        for x in range(20):
-            size, color = 1.3, "#6b5f59"
-            if (x, y) in on:
-                size, color = [(2.3, "#fff"), (4.6, "#fff") if x < 10 else (2.3, "#fff"), (4.6, "#ff4a2b" if (x, y) in faults else "#fff"), (4.9, "#ffd21e")][n]
-            dots.append(f'<circle cx="{x * 10 + 5}" cy="{y * 10 + 5}" r="{size}" fill="{color}"/>')
-            if n == 2 and (x, y) in faults:
-                dots.append(f'<circle cx="{x * 10 + 5}" cy="{y * 10 + 5}" r="10" fill="none" stroke="#ff4a2b" stroke-width="2"/>')
-    return f'<svg viewBox="-8 -4 216 98" aria-hidden="true">{"".join(dots)}</svg>'
+    dots = "".join(f'<circle cx="{x * 10 + 5}" cy="{y * 10 + 5}" r="{4.9 if (x, y) in on else 1.3}"{"" if (x, y) in on else ' fill="#6b5f59"'}/>' for y in range(9) for x in range(20))
+    return f'<svg viewBox="0 0 200 90" fill="#ffd21e" aria-hidden="true">{dots}</svg>'
 
 
 def kiosk(t):
@@ -195,10 +178,7 @@ def page(lang):
 <div>{kiosk(t["till"])}<p class="cap">{t["till"][4]}</p></div>
 </div></section>
 {edge("red", "ink")}
-<section class="how ink band" id="ai"><div class="wrap">
-<header><h2>{ai[0]}</h2><p class="lede">{e(ai[1])}</p></header>
-<ol>{"".join(f"<li>{stage(i)}<h3>{a}</h3><p>{e(b)}</p></li>" for i, (a, b) in enumerate(ai[2]))}</ol>
-</div></section>
+<section class="how ink"><div class="wrap">{sign()}<div><h2>{e(ai[0])}</h2><p class="lede">{e(ai[1])}</p></div></div></section>
 {edge("ink", "white")}
 
 <section class="band" id="background"><div class="wrap">
