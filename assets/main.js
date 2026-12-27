@@ -1,4 +1,4 @@
-// Everything on the page is drawn in dots: the portrait, the air and the grain.
+// The portrait, drawn live as a halftone print.
 {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -123,65 +123,4 @@
   }
   const pic = document.querySelector('.pic img');
   pic.decode().then(portrait, () => {});
-
-  const dot = (c, x, y, r) => { c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832); };
-  const noise = (x, y, t) => (Math.sin(x * 1.7 + t) + Math.sin(y * 2.3 - t * .7 + x) + Math.sin((x + y) * 1.1 + t * .5)) / 6 + .5;
-
-  // Smog lying in a valley below a ridge, under a low sun.
-  const air = document.getElementById('air');
-  if (air) loop(air, t => {
-    const { d, w, h } = fit(air), c = air.getContext('2d'), s = Math.max(8, w / 74);
-    c.setTransform(d, 0, 0, d, 0, 0);
-    c.fillStyle = '#14100e'; c.fillRect(0, 0, w, h);
-    const ridge = x => .4 + .1 * Math.sin(x * 4.2 + .6) + .045 * Math.sin(x * 11) + .015 * Math.sin(x * 27);
-    const sun = [], smog = [];
-    for (let j = 0, y = s / 2; y < h; j++, y += s * .87) for (let x = j % 2 ? s : s / 2; x < w; x += s) {
-      const u = x / w, v = y / h;
-      const hot = Math.hypot((u - .7) * w, (v - .27) * h) < Math.min(w, h) * .17;
-      const n = noise(u * 5, v * 7, t * .5);
-      let k = v < ridge(u) ? .13 + .16 * v : 0;
-      const deep = Math.max(0, (v - .5 + (n - .5) * .38) * 1.75);
-      k = Math.max(k, Math.min(1, deep));
-      if (hot && v < ridge(u)) sun.push(x, y, s * .47);
-      else if (k > .03) smog.push(x, y, s * .54 * Math.sqrt(k));
-    }
-    for (const [list, color] of [[smog, '#fff'], [sun, '#ffd21e']]) {
-      c.fillStyle = color; c.beginPath();
-      for (let i = 0; i < list.length; i += 3) dot(c, list[i], list[i + 1], list[i + 2]);
-      c.fill();
-    }
-  });
-
-  // Ears of wheat in the wind; every grain is a dot pulled long.
-  const grain = document.getElementById('grain');
-  if (grain) loop(grain, t => {
-    const { d, w, h } = fit(grain), c = grain.getContext('2d');
-    c.setTransform(d, 0, 0, d, 0, 0);
-    c.fillStyle = '#ffd21e'; c.fillRect(0, 0, w, h);
-    const n = Math.max(5, Math.round(w / 74));
-    for (let layer = 0; layer < 2; layer++) {
-      c.fillStyle = c.strokeStyle = layer ? '#14100e' : '#f0a800';
-      for (let i = -1; i <= n; i++) {
-        const x0 = (i + (layer ? .5 : 0)) / n * w * 1.02;
-        const top = h * (layer ? .2 + .13 * Math.sin(i * 2.1) : .1 + .08 * Math.sin(i * 1.3));
-        const bend = (.13 + .06 * Math.sin(t * .9 - i * .5) + .02 * Math.sin(t * 2.3 + i)) * h;
-        const at = q => [x0 + bend * q * q * q, h + (top - h) * q];
-        c.lineWidth = 2.4;
-        c.beginPath(); c.moveTo(x0, h);
-        for (let q = .1; q <= 1; q += .1) c.lineTo(...at(q));
-        c.stroke();
-        const size = h * .034;
-        c.lineWidth = 1.2;
-        for (let g = 0; g < 11; g++) {
-          const q = .62 + g * .037, [x, y] = at(q), [x2, y2] = at(q + .02);
-          const a = Math.atan2(y2 - y, x2 - x), r = size * (g > 8 ? .75 : 1);
-          for (const side of g === 10 ? [0] : [-1, 1]) {
-            const b = a + side * .5, gx = x + Math.cos(b) * r * .9, gy = y + Math.sin(b) * r * .9;
-            c.beginPath(); c.ellipse(gx, gy, r, r * .46, b, 0, 6.2832); c.fill();
-            c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + Math.cos(a + side * .22) * r * 4.2, gy + Math.sin(a + side * .22) * r * 4.2); c.stroke();
-          }
-        }
-      }
-    }
-  });
 }

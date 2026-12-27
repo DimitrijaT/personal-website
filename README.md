@@ -4,9 +4,9 @@ Source of https://dimitrijat.github.io/personal-website/. Plain HTML, CSS and Ja
 
 ## Edit
 
-- Text in English and Macedonian, projects and photos: `src/build.py`
+- Text in English and Macedonian, and the photo list: `src/build.py`
 - Styles: `src/style.css`, inlined into each page
-- Dot portrait, air and wheat drawings: `assets/main.js`
+- Dot portrait: `assets/main.js`
 - Letter reader, built with Claude: `assets/net.js`
 
 `index.html`, `mk/index.html`, `404.html`, `sitemap.xml` and the redirect pages are generated, so do not edit them by hand:
@@ -26,7 +26,6 @@ Save the new photo as a lossy WebP under the same file name, then run `python3 s
 | Portrait (square, light background, face near the centre) | `assets/img/portrait-480.webp`, `portrait-800.webp` | 480 and 800 px |
 | Zegin app | `assets/img/zegin-app-480.webp`, `zegin-app-900.webp` | 480 and 900 px |
 | Zegin banner | `assets/img/zegin-banner-480.webp`, `zegin-banner-800.webp` | 480 and 800 px |
-| MKLearner | `assets/img/mklearner-720.webp`, `mklearner-1400.webp` | 720 and 1400 px |
 | Small photo band | the names in `PHOTOS`, in `assets/travel/` | about 600 px |
 
 The portrait is turned into dots in the browser. The share image, `assets/img/og.jpg`, is a screenshot and has to be retaken by hand.
