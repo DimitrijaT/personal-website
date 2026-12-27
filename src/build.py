@@ -17,8 +17,6 @@ LINKEDIN = "https://www.linkedin.com/in/dimitrija-timeski/"
 GITHUB = "https://github.com/DimitrijaT"
 INSTAGRAM = "https://www.instagram.com/dimitrijatimeski/"
 APPSTORE = "https://www.amazon.com/Dimitrija-MKLearner/dp/B0CX4DWKSR"
-ABC = json.loads((ROOT / "assets/net.json").read_text())["abc"]
-WEIGHTS = (ROOT / "assets/net.bin").stat().st_size  # one byte each
 
 # Photos in the small band near the end: file in assets/travel, English alt, Macedonian alt
 PHOTOS = [
@@ -37,9 +35,11 @@ T = {
     nav=[("#work", "Work"), ("#ai", "AI"), ("#background", "Background"), ("#contact", "Contact")], other="Македонски", skip="Skip to content",
     lead="Full-stack developer in Skopje. I build mobile and web products end to end, and I use AI tools like Claude every day to do it.",
     email="Email me", cv="Download CV", portrait="Portrait of Dimitrija Timeski, smiling and looking up",
-    lab=dict(h="I work with AI every day. This page is an example.", p="It was built with Claude, down to this small neural network that reads Macedonian letters. Draw a capital, or pick one below.",
-        hint="Draw here", clear="Clear", maps="What it sees|8 edge maps|16 shape maps", pad="Drawing area for one capital letter", viz="Activity in the network’s layers while it reads the letter", abc="Letters the network can answer; choose one to have it written",
-        note=f"Claude wrote and trained the network for this page. It has {WEIGHTS:,} weights and runs in your browser, so nothing you draw is sent anywhere. It learned from synthetic pen strokes, so unusual handwriting can still fool it.", fail="The network could not load. Reload the page to try again."),
+    ai=("How I use AI", "Claude is part of my daily development work. It takes on a lot of the typing. The decisions stay with me.", [
+        ("Plan", "I explain the problem and its limits, and work through the approach with Claude before any code is written."),
+        ("Build", "Claude Code drafts the code inside the structure I’ve chosen. I steer it as it goes."),
+        ("Review", "I check what comes back and send it back when it’s wrong. Nothing stays just because AI wrote it."),
+        ("Ship", "Changes go through a pull request, and I decide what gets merged.")]),
     thesis=("Degree thesis", "MKLearner", "A mobile app that teaches Macedonian, with quizzes generated through the OpenAI API. Flutter, Firebase, Python. Defended December 2024.", "On the Amazon Appstore"),
     learn=("Courses and certificates", [("Generative AI", "EESTech Challenge certificate"), ("Deep learning", "Course in TensorFlow and PyTorch"), ("Big data in Python", "HPC.mk certificate, 2023"), ("Hadoop, Spark and Flink", "Courses in Map/Reduce and stream processing")]),
     wh="In production",
@@ -48,7 +48,7 @@ T = {
     till=("Vitamin C", "Plasters", "Sun cream", "Total", "Drawing, not the real interface", "A drawing of a self-checkout till scanning a box and printing a receipt"),
     bh="Background", eh="Experience and education",
     time=[("February 2026 to present", "Zegin", "Software programmer"), ("July 2024 to December 2025", "Kiimo", "Full-stack software developer"), ("2020 to 2024", "Faculty of Computer Science and Engineering, Skopje", "BSc, Application of Information Technologies. Average grade 8.92 out of 10."), ("2015 to 2019", "SETU “Mihajlo Pupin”, Skopje", "Electrical technician, computer technology and automation")],
-    sh="Tools", tools=[("Backend", "Java Spring Boot, C# .NET, Python Django"), ("Mobile", "Flutter, Kotlin"), ("Web", "React, Angular, MUI, Tailwind"), ("Databases", "Oracle, PL/SQL, PostgreSQL"), ("Architecture", "Onion, MVC, REST"), ("Testing", "JUnit, Selenium"), ("Delivery", "Docker, Jenkins, GitHub Actions"), ("Design", "Figma, Excalidraw"), ("AI", "Claude, OpenAI API")],
+    sh="Tools", tools=[("Backend", "Java Spring Boot, C# .NET, Python Django"), ("Mobile", "Flutter, Kotlin"), ("Web", "React, Angular, MUI, Tailwind"), ("Databases", "Oracle, PL/SQL, PostgreSQL"), ("Architecture", "Onion, MVC, REST"), ("Testing", "JUnit, Selenium"), ("Delivery", "Docker, Jenkins, GitHub Actions"), ("Design", "Figma, Excalidraw"), ("AI", "Claude, Claude Code, OpenAI API")],
     lh="Languages", langs=[("Macedonian", "Native"), ("English", "C2"), ("German", "B1")],
     oh="Away from the desk", op="I travel with a camera.", insta="Photos on Instagram",
     hh=("Building something?", "Write to me."), hp="Tell me what you’re making and where it’s stuck. English, Macedonian or German all work.",
@@ -60,9 +60,11 @@ T = {
     nav=[("#work", "Работа"), ("#ai", "AI"), ("#background", "Биографија"), ("#contact", "Контакт")], other="English", skip="Оди на содржината",
     lead="Full-stack програмер од Скопје. Градам мобилни и веб-производи од почеток до крај, и секој ден користам AI алатки како Claude.",
     email="Пиши ми", cv="Преземи CV", portrait="Портрет на Димитрија Тимески, насмеан, гледа нагоре",
-    lab=dict(h="Секој ден работам со AI. Оваа страница е пример.", p="Изработена е со Claude, заедно со оваа мала невронска мрежа што чита македонски букви. Нацртај голема буква или избери една подолу.",
-        hint="Цртај тука", clear="Избриши", maps="Што гледа|8 мапи на рабови|16 мапи на форми", pad="Поле за цртање една голема буква", viz="Активност во слоевите на мрежата додека ја чита буквата", abc="Букви што мрежата ги препознава; избери една за да се напише",
-        note=f"Claude ја напиша и ја обучи мрежата за оваа страница. Има {WEIGHTS:,} тежини и работи во твојот прелистувач, па ништо од нацртаното не се испраќа никаде. Учела од синтетички потези, па необичен ракопис сè уште може да ја збуни.".replace(",055", ".055"), fail="Мрежата не се вчита. Освежи ја страницата и обиди се повторно."),
+    ai=("Како користам AI", "Claude е дел од мојата секојдневна работа како програмер. Презема голем дел од пишувањето. Одлуките остануваат мои.", [
+        ("Планирање", "Го објаснувам проблемот и ограничувањата и го разработувам пристапот со Claude пред да се напише код."),
+        ("Изработка", "Claude Code го пишува кодот во структурата што сум ја избрал. Јас го насочувам во текот на работата."),
+        ("Проверка", "Го проверувам резултатот и го враќам кога не е добар. Ништо не останува само затоа што го напишала AI."),
+        ("Објавување", "Промените одат преку pull request, а јас одлучувам што се спојува.")]),
     thesis=("Дипломска работа", "MKLearner", "Мобилна апликација што учи македонски, со квизови генерирани преку OpenAI API. Flutter, Firebase, Python. Одбранета во декември 2024.", "На Amazon Appstore"),
     learn=("Курсеви и сертификати", [("Генеративна AI", "Сертификат од EESTech Challenge"), ("Длабоко учење", "Курс со TensorFlow и PyTorch"), ("Големи податоци во Python", "Сертификат од HPC.mk, 2023"), ("Hadoop, Spark и Flink", "Курсеви за Map/Reduce и проточни податоци")]),
     wh="Во продукција",
@@ -71,7 +73,7 @@ T = {
     till=("Витамин Ц", "Фластери", "Крема", "Вкупно", "Цртеж, не вистинскиот интерфејс", "Цртеж на каса за самонаплата што скенира кутија и печати сметка"),
     bh="Биографија", eh="Искуство и образование",
     time=[("Февруари 2026 до денес", "Зегин", "Програмер"), ("Јули 2024 до декември 2025", "Kiimo", "Full-stack програмер"), ("2020 до 2024", "Факултет за информатички науки и компјутерско инженерство, Скопје", "Дипломиран инженер, Примена на информациски технологии. Просек 8,92 од 10."), ("2015 до 2019", "СЕТУ „Михајло Пупин“, Скопје", "Електротехничар за компјутерска техника и автоматика")],
-    sh="Алатки", tools=[("Бекенд", "Java Spring Boot, C# .NET, Python Django"), ("Мобилно", "Flutter, Kotlin"), ("Веб", "React, Angular, MUI, Tailwind"), ("Бази", "Oracle, PL/SQL, PostgreSQL"), ("Архитектура", "Onion, MVC, REST"), ("Тестирање", "JUnit, Selenium"), ("Испорака", "Docker, Jenkins, GitHub Actions"), ("Дизајн", "Figma, Excalidraw"), ("AI", "Claude, OpenAI API")],
+    sh="Алатки", tools=[("Бекенд", "Java Spring Boot, C# .NET, Python Django"), ("Мобилно", "Flutter, Kotlin"), ("Веб", "React, Angular, MUI, Tailwind"), ("Бази", "Oracle, PL/SQL, PostgreSQL"), ("Архитектура", "Onion, MVC, REST"), ("Тестирање", "JUnit, Selenium"), ("Испорака", "Docker, Jenkins, GitHub Actions"), ("Дизајн", "Figma, Excalidraw"), ("AI", "Claude, Claude Code, OpenAI API")],
     lh="Јазици", langs=[("Македонски", "Мајчин"), ("Англиски", "C2"), ("Германски", "B1")],
     oh="Надвор од работа", op="Патувам со фотоапарат.", insta="Фотографии на Instagram",
     hh=("Градите нешто?", "Пишете ми."), hp="Кажете ми што правите и каде е заглавено. Може на македонски, англиски или германски.",
@@ -91,6 +93,22 @@ def edge(a, b):
         for x in ((9,) if i % 2 else (0, 18)):
             dots.append(f"radial-gradient(circle at {x}px 9px,var(--{b}) {r}px,#0000 {r + .7:.1f}px) 0 {i * 15}px/18px 18px repeat-x")
     return f'<div class="edge" aria-hidden="true" style="background:{",".join(dots)},var(--{a})"></div>'
+
+
+def stage(n):
+    """The sign </> in dots at one of four stages: outlined, half filled, checked, finished."""
+    on = {(x + d, y) for y in range(9) for x in (abs(y - 4), 11 - y // 2, 18 - abs(y - 4)) for d in (0, 1)}
+    faults = {(1, 4), (10, 2), (18, 5)}
+    dots = []
+    for y in range(9):
+        for x in range(20):
+            size, color = 1.3, "#6b5f59"
+            if (x, y) in on:
+                size, color = [(2.3, "#fff"), (4.6, "#fff") if x < 10 else (2.3, "#fff"), (4.6, "#ff4a2b" if (x, y) in faults else "#fff"), (4.9, "#ffd21e")][n]
+            dots.append(f'<circle cx="{x * 10 + 5}" cy="{y * 10 + 5}" r="{size}" fill="{color}"/>')
+            if n == 2 and (x, y) in faults:
+                dots.append(f'<circle cx="{x * 10 + 5}" cy="{y * 10 + 5}" r="10" fill="none" stroke="#ff4a2b" stroke-width="2"/>')
+    return f'<svg viewBox="-8 -4 216 98" aria-hidden="true">{"".join(dots)}</svg>'
 
 
 def kiosk(t):
@@ -137,7 +155,7 @@ def page(lang):
               "knowsAbout": ["Java", "Spring Boot", "Flutter", "React", "Angular", "Oracle", "PostgreSQL", "Python"],
               "knowsLanguage": ["mk", "en", "de"], "sameAs": [LINKEDIN, GITHUB, INSTAGRAM]}
     css = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", (ROOT / "src/style.css").read_text(), flags=re.S)).replace("ASSETS", A)
-    L, z, k, th = t["lab"], t["z"], t["k"], t["thesis"]
+    ai, z, k, th = t["ai"], t["z"], t["k"], t["thesis"]
     full = " ".join(t["name"])
     return f"""<!DOCTYPE html>
 <html lang="{lang}" class="{lang}">
@@ -154,7 +172,7 @@ def page(lang):
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{A}/fonts/flex-{"latin" if en else "cyrillic"}.woff2">
 <style>{css}</style>
 <script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>
-<script defer src="{A}/main.js"></script><script defer src="{A}/net.js"></script>
+<script defer src="{A}/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">{t["skip"]}</a>
@@ -177,16 +195,9 @@ def page(lang):
 <div>{kiosk(t["till"])}<p class="cap">{t["till"][4]}</p></div>
 </div></section>
 {edge("red", "ink")}
-<section class="lab ink band" id="ai" data-fail="{e(L["fail"])}"><div class="wrap">
-<header><h2>{e(L["h"])}</h2><p class="lede">{e(L["p"])}</p></header>
-<div class="net">
-<div class="pad"><canvas role="img" aria-label="{e(L["pad"])}"></canvas><p>{L["hint"]}</p></div>
-<canvas id="maps" role="img" aria-label="{e(L["viz"])}" data-names="{e(L["maps"])}"></canvas>
-<div class="read" aria-hidden="true"><b>?</b><span>&nbsp;</span></div>
-</div>
-<div class="out"><canvas id="wires" aria-hidden="true"></canvas><div class="abc" role="group" aria-label="{e(L["abc"])}">{"".join(f'<button type="button" lang="mk">{c}</button>' for c in ABC)}</div></div>
-<footer><button type="button" class="btn line clear">{L["clear"]}</button><p>{e(L["note"])}</p></footer>
-<p class="skip" aria-live="polite"></p>
+<section class="how ink band" id="ai"><div class="wrap">
+<header><h2>{ai[0]}</h2><p class="lede">{e(ai[1])}</p></header>
+<ol>{"".join(f"<li>{stage(i)}<h3>{a}</h3><p>{e(b)}</p></li>" for i, (a, b) in enumerate(ai[2]))}</ol>
 </div></section>
 {edge("ink", "white")}
 

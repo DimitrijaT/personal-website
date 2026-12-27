@@ -7,7 +7,6 @@ Source of https://dimitrijat.github.io/personal-website/. Plain HTML, CSS and Ja
 - Text in English and Macedonian, and the photo list: `src/build.py`
 - Styles: `src/style.css`, inlined into each page
 - Dot portrait: `assets/main.js`
-- Letter reader, built with Claude: `assets/net.js`
 
 `index.html`, `mk/index.html`, `404.html`, `sitemap.xml` and the redirect pages are generated, so do not edit them by hand:
 
@@ -30,8 +29,6 @@ Save the new photo as a lossy WebP under the same file name, then run `python3 s
 
 The portrait is turned into dots in the browser. The share image, `assets/img/og.jpg`, is a screenshot and has to be retaken by hand.
 
-## The network
+## Font
 
-`src/net/train.py` trains a small convolutional network on synthetic pen strokes of the 31 Macedonian capitals and writes `assets/net.bin` (one byte per weight) and `assets/net.json`. It reads 99.8% of held-out synthetic letters. That figure says nothing about real handwriting, which has not been measured.
-
-The font is Roboto Flex (OFL, see `assets/fonts/OFL.txt`).
+The typeface is Roboto Flex (OFL, see `assets/fonts/OFL.txt`).
