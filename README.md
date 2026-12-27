@@ -26,6 +26,7 @@ Save the new photo as a lossy WebP under the same file name, then run `python3 s
 | Zegin app | `assets/img/zegin-app-480.webp`, `zegin-app-900.webp` | 480 and 900 px |
 | Zegin banner | `assets/img/zegin-banner-480.webp`, `zegin-banner-800.webp` | 480 and 800 px |
 | Travel photos (3:4) | `assets/travel/NAME-640.webp`, `NAME-1280.webp`, for each name in `PHOTOS` | 640 and 1280 px |
+| Photo next to the contact details (3:4) | `assets/travel/winter-sun-640.webp`, `winter-sun-1280.webp` | 640 and 1280 px |
 
 Remove the metadata from phone photos before you add them: it can include the GPS position.
 

@@ -26,14 +26,15 @@ PHOTOS = [
     ("hallstatt-village", ("Hallstatt, 2025", "Dimitrija in front of the wooden houses and mountains of Hallstatt"), ("Халштат, 2025", "Димитрија пред дрвените куќи и планините во Халштат")),
     ("ohrid-bay", ("Lake Ohrid, 2025", "Dimitrija above a turquoise bay on Lake Ohrid"), ("Охридско Езеро, 2025", "Димитрија над тиркизен залив на Охридското Езеро")),
     ("vienna", ("Vienna, 2025", "Dimitrija in a flat cap at night, with the Austrian parliament blurred behind"), ("Виена, 2025", "Димитрија со капа ноќе, со заматениот австриски парламент зад него")),
+    ("matka", ("Matka, 2026", "Dimitrija with his arms crossed by the river at Matka, below green mountains"), ("Матка, 2026", "Димитрија со прекрстени раце крај реката на Матка, под зелени планини")),
     ("skopje", ("Skopje, 2026", "Dimitrija on Mount Vodno with Skopje below"), ("Скопје, 2026", "Димитрија на Водно, со Скопје под него")),
     ("prague-old-town", ("Prague, 2025", "Dimitrija with a black umbrella in front of Týn Church in Prague"), ("Прага, 2025", "Димитрија со црн чадор пред Тинската црква во Прага")),
     ("bratislava-cathedral", ("Bratislava, 2026", "Dimitrija in front of the green and gold spire of St. Martin’s Cathedral in Bratislava"), ("Братислава, 2026", "Димитрија пред зелено-златната камбанарија на катедралата Свети Мартин во Братислава")),
-    ("matka", ("Matka, 2026", "Dimitrija with his arms crossed by the river at Matka, below green mountains"), ("Матка, 2026", "Димитрија со прекрстени раце крај реката на Матка, под зелени планини")),
     ("snowy-forest", ("Near Skopje, 2026", "Dimitrija smiling in a checked jacket and scarf in a snowy forest"), ("Крај Скопје, 2026", "Димитрија насмеан, со карирана јакна и шал, во снежна шума")),
     ("bratislava-bridge", ("Bratislava, 2026", "Dimitrija above Bratislava, with the tower of the UFO bridge behind"), ("Братислава, 2026", "Димитрија над Братислава, со кулата на мостот НЛО зад него")),
-    ("winter-sun", ("Skopje, 2026", "Dimitrija laughing in a green sweatshirt in the winter sun"), ("Скопје, 2026", "Димитрија се смее во зелен дуксер на зимско сонце")),
 ]
+# These two fill four places in the grid. The grid stays full with 11 photos and the Instagram tile.
+LARGE = {"budapest-chain-bridge", "matka"}
 
 T = {
 "en": dict(
@@ -54,6 +55,7 @@ T = {
     time=[("February 2026 to present", "Zegin", "Software programmer"), ("July 2024 to December 2025", "Kiimo", "Full-stack software developer"), ("2020 to 2024", "Faculty of Computer Science and Engineering, Skopje", "BSc, Application of Information Technologies. Average grade 8.92 out of 10."), ("2015 to 2019", "SETU “Mihajlo Pupin”, Skopje", "Electrical technician, computer technology and automation")],
     sh="Tools", tools=[("Backend", "Java Spring Boot, C# .NET, Python Django"), ("Mobile", "Flutter, Kotlin"), ("Web", "React, Angular, MUI, Tailwind"), ("Databases", "Oracle, PL/SQL, PostgreSQL"), ("Architecture", "Onion, MVC, REST"), ("Testing", "JUnit, Selenium"), ("Delivery", "Docker, Jenkins, GitHub Actions"), ("Design", "Figma, Excalidraw"), ("AI", "ChatGPT, Claude, Gemini")],
     lh="Languages", langs=[("Macedonian", "Native"), ("English", "C2"), ("German", "B1")],
+    hello="Dimitrija laughing in a green sweatshirt in the winter sun",
     oh="Away from the desk", op="I travel with a camera.", insta="Photos on Instagram",
     hh=("Building something?", "Write to me."), hp="Tell me what you’re making and where it’s stuck. English, Macedonian or German all work.",
 ),
@@ -75,6 +77,7 @@ T = {
     time=[("Февруари 2026 до денес", "Зегин", "Програмер"), ("Јули 2024 до декември 2025", "Kiimo", "Full-stack програмер"), ("2020 до 2024", "Факултет за информатички науки и компјутерско инженерство, Скопје", "Дипломиран инженер, Примена на информациски технологии. Просек 8,92 од 10."), ("2015 до 2019", "СЕТУ „Михајло Пупин“, Скопје", "Електротехничар за компјутерска техника и автоматика")],
     sh="Алатки", tools=[("Бекенд", "Java Spring Boot, C# .NET, Python Django"), ("Мобилно", "Flutter, Kotlin"), ("Веб", "React, Angular, MUI, Tailwind"), ("Бази", "Oracle, PL/SQL, PostgreSQL"), ("Архитектура", "Onion, MVC, REST"), ("Тестирање", "JUnit, Selenium"), ("Испорака", "Docker, Jenkins, GitHub Actions"), ("Дизајн", "Figma, Excalidraw"), ("AI", "ChatGPT, Claude, Gemini")],
     lh="Јазици", langs=[("Македонски", "Мајчин"), ("Англиски", "C2"), ("Германски", "B1")],
+    hello="Димитрија се смее во зелен дуксер на зимско сонце",
     oh="Надвор од работа", op="Патувам со фотоапарат.", insta="Фотографии на Instagram",
     hh=("Градите нешто?", "Пишете ми."), hp="Кажете ми што правите и каде е заглавено. Може на македонски, англиски или германски.",
 ),
@@ -134,10 +137,15 @@ def page(lang):
         srcset = ", ".join(f"{A}/img/{name}-{x}.webp {webp_size(ROOT / f'assets/img/{name}-{x}.webp')[0]}w" for x in widths)
         return f'<img src="{A}/img/{name}-{widths[-1]}.webp" srcset="{srcset}" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}" {extra}>'
 
-    def photo(name, cap, alt):
+    def travel(name, sizes, alt):
         w, h = webp_size(ROOT / f"assets/travel/{name}-1280.webp")
         srcset = ", ".join(f"{A}/travel/{name}-{x}.webp {x}w" for x in (640, 1280))
-        return f'<li><figure><img src="{A}/travel/{name}-1280.webp" srcset="{srcset}" sizes="(max-width:860px) 46vw, 23vw" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async"><figcaption>{e(cap)}</figcaption></figure></li>'
+        return f'<img src="{A}/travel/{name}-1280.webp" srcset="{srcset}" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async">'
+
+    def photo(name, cap, alt):
+        big = name in LARGE
+        sizes = "(max-width:599px) 92vw, (max-width:1100px) 60vw, 31vw" if big else "(max-width:599px) 46vw, (max-width:1100px) 30vw, 15vw"
+        return f'<li{" class=big" if big else ""}><figure>{travel(name, sizes, alt)}<figcaption>{e(cap)}</figcaption></figure></li>'
 
     paras = lambda ps: "".join(f"<p>{e(p)}</p>" for p in ps)
     dl = lambda rows: "<dl>" + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in rows) + "</dl>"
@@ -199,13 +207,14 @@ def page(lang):
 <div class="learn"><h3>{t["learn"][0]}</h3><ul>{"".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in t["learn"][1])}</ul></div>
 </div></section>
 
-<section class="wrap"><div class="off"><div class="offh"><h2>{t["oh"]}</h2><p class="lede">{t["op"]} <a href="{INSTAGRAM}">{t["insta"]}</a></p></div><ul>{"".join(photo(f, *(a if en else b)) for f, a, b in PHOTOS)}</ul></div></section>
+<section class="wrap"><div class="off"><div class="offh"><h2>{t["oh"]}</h2><p class="lede">{t["op"]}</p></div><ul>{"".join(photo(f, *(a if en else b)) for f, a, b in PHOTOS)}<li class="ig"><a href="{INSTAGRAM}">{t["insta"]}</a></li></ul></div></section>
 
 {edge("white", "red")}
-<section class="hire red" id="contact"><div class="wrap band" style="padding-bottom:40px">
-<h2>{t["hh"][0]} <br>{t["hh"][1]}</h2><p class="lede">{e(t["hp"])}</p>
+<section class="hire red" id="contact"><div class="wrap band">
+<h2>{t["hh"][0]} <br>{t["hh"][1]}</h2><div class="write"><div><p class="lede">{e(t["hp"])}</p>
 <a class="mail" href="mailto:{EMAIL}">{EMAIL.replace("@", "<wbr>@")}</a>
-<div class="acts"><a class="btn" href="{LINKEDIN}">LinkedIn</a><a class="btn line" href="{up}CV.pdf">{t["cv"]}</a></div>
+<div class="acts"><a class="btn" href="{LINKEDIN}">LinkedIn</a><a class="btn line" href="{up}CV.pdf">{t["cv"]}</a></div></div>
+{travel("winter-sun", "(max-width:599px) 92vw, 24vw", t["hello"])}</div>
 </div></section>
 </main>
 <footer class="ink"><div class="wrap foot"><span>© 2026 {full}</span><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a><a href="{INSTAGRAM}">Instagram</a></div></footer>
