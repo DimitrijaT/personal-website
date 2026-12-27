@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
-"""Builds index.html (English), mk/index.html (Macedonian), sitemap and redirects.
+"""Builds index.html (English), mk/index.html (Macedonian), src/cv.html, sitemap and redirects.
 
     python3 src/build.py
 
-Edit text in T, places in PLACES and styles in src/style.css, then run it again.
-No dependencies. To add a travel photo, put a .webp in assets/travel and add a
-line to PLACES; the strip sorts itself by distance from Skopje.
+Edit text in T and styles in src/style.css, then run it again. No dependencies.
 """
 import json
-import math
 import re
 from html import escape
 from pathlib import Path
@@ -16,136 +13,70 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://dimitrijat.github.io/personal-website/"
 EMAIL = "dimitrijatimeskidimitrija@gmail.com"
-LINKEDIN = "https://www.linkedin.com/in/dimitrija-timeski-9a48791b9/"
+LINKEDIN = "https://www.linkedin.com/in/dimitrija-timeski/"
 GITHUB = "https://github.com/DimitrijaT"
 INSTAGRAM = "https://www.instagram.com/dimitrijatimeski/"
-SKOPJE = (41.9981, 21.4254)
+APPSTORE = "https://www.amazon.com/Dimitrija-MKLearner/dp/B0CX4DWKSR"
+ABC = json.loads((ROOT / "assets/net.json").read_text())["abc"]
+WEIGHTS = (ROOT / "assets/net.bin").stat().st_size  # one byte each
 
-# file, latitude, longitude, (English place, alt), (Macedonian place, alt)
-PLACES = [
-    ("dubrovnik-above", 42.6507, 18.0944, ("Dubrovnik", "Dimitrija photographing the old town of Dubrovnik from the hillside above it"), ("Дубровник", "Димитрија го фотографира стариот град Дубровник од ридот над него")),
-    ("dubrovnik-bay", 42.6412, 18.1064, ("Dubrovnik", "A small bay between two stone fortresses in Dubrovnik"), ("Дубровник", "Мал залив меѓу две камени тврдини во Дубровник")),
-    ("budapest-basilica", 47.5009, 19.0540, ("Budapest", "The dome of St. Stephen's Basilica in Budapest"), ("Будимпешта", "Куполата на базиликата Свети Стефан во Будимпешта")),
-    ("budapest-bastion", 47.5022, 19.0348, ("Budapest", "Fisherman's Bastion in Budapest seen through a stone arch"), ("Будимпешта", "Рибарската тврдина во Будимпешта низ камен лак")),
-    ("bratislava", 48.1451, 17.1067, ("Bratislava", "Michael's Gate and its green tower in Bratislava"), ("Братислава", "Михајловата порта со зелената кула во Братислава")),
-    ("bratislava-bridge", 48.1380, 17.1045, ("Bratislava", "The UFO tower on the SNP bridge in Bratislava"), ("Братислава", "Кулата НЛО на мостот СНП во Братислава")),
-    ("devin", 48.1739, 16.9783, ("Devín", "The Maiden Tower of Devín Castle above the river"), ("Девин", "Девојчинската кула на замокот Девин над реката")),
-    ("vienna-schonbrunn", 48.1822, 16.3098, ("Vienna", "The Neptune Fountain and Gloriette at Schönbrunn, Vienna"), ("Виена", "Нептуновата фонтана и Глориетата во Шенбрун, Виена")),
-    ("vienna-parliament", 48.2081, 16.3585, ("Vienna", "The Austrian Parliament at night, blurred by camera movement"), ("Виена", "Австрискиот парламент ноќе, заматен од движењето на камерата")),
-    ("hallstatt", 47.5622, 13.6493, ("Hallstatt", "The church spire in Hallstatt under low cloud"), ("Халштат", "Црковната камбанарија во Халштат под ниски облаци")),
-    ("venice", 45.4343, 12.3388, ("Venice", "Gondolas in a narrow canal in Venice"), ("Венеција", "Гондоли во тесен канал во Венеција")),
-    ("munich", 48.1374, 11.5755, ("Munich", "The New Town Hall in Munich against a deep blue sky"), ("Минхен", "Новото градско собрание во Минхен на темносино небо")),
-    ("malta-harbour", 35.8417, 14.5444, ("Malta", "Painted wooden fishing boats in a harbour in Malta"), ("Малта", "Обоени дрвени рибарски чамци во пристаниште на Малта")),
-    ("malta-street", 35.8989, 14.5146, ("Malta", "Pink shutters on a stone street corner in Malta"), ("Малта", "Розови капаци на камен агол во Малта")),
-    ("prague", 50.0878, 14.4205, ("Prague", "Týn Church in Prague on a rainy day, with a black umbrella"), ("Прага", "Тинската црква во Прага на дождлив ден, со црн чадор")),
+# Photos in the small band near the end: file in assets/travel, English alt, Macedonian alt
+PHOTOS = [
+    ("camera", "Dimitrija photographing snowy mountains and a winding lake", "Димитрија фотографира снежни планини и езеро"),
+    ("dubrovnik-above", "The old town of Dubrovnik from the hillside above it", "Стариот град Дубровник од ридот над него"),
+    ("prague", "Týn Church in Prague on a rainy day", "Тинската црква во Прага на дождлив ден"),
+    ("budapest-bastion", "Fisherman's Bastion in Budapest through a stone arch", "Рибарската тврдина во Будимпешта низ камен лак"),
+    ("hallstatt", "The church spire in Hallstatt under low cloud", "Црковната камбанарија во Халштат под ниски облаци"),
 ]
 
 T = {
 "en": dict(
-    name="Dimitrija<br>Timeski", plain="Dimitrija Timeski",
-    title="Dimitrija Timeski, full-stack developer in Skopje",
-    desc="Full-stack developer in Skopje working in Flutter, React, Java Spring Boot, Oracle and PostgreSQL. Pharmacy app, web shop and a self-checkout in production.",
-    nav=[("#work", "Work"), ("#travel", "Travel"), ("#contact", "Contact")], other="Македонски", skip="Skip to content",
-    lead="Full-stack developer in Skopje. I build the app in the customer’s hand, the service behind it and the database under both.",
-    email="Email me", cv="Download CV", portrait="Dimitrija Timeski smiling, looking up, under hanging green vines",
-    facts=[("Self-checkout, in production", "A checkout app I implemented for Zegin while at Kiimo."), ("Pharmacy app, in the stores", "Zegin’s mobile app, on the App Store and Google Play."), ("Language app, published", "MKLearner, my thesis project, on the Amazon Appstore.")],
-    fh="Pull any layer into focus", fp="Most features cross every layer of a product. Turn the ring to see the four I work in.",
-    ring="Focus distance",
-    layers=[("Phone", "Flutter. Zegin’s customer app and a mobile admin dashboard."), ("Interface", "React and Angular. Web shop and internal business tools."), ("Service", "Java and Spring Boot. REST APIs, onion architecture, JUnit."), ("Database", "Oracle and PostgreSQL. The schemas and queries underneath.")],
-    note="The code on the planes is written for this page. It is not client source.",
-    appalt="The Zegin pharmacy app open on a phone at the company’s conference stand",
-    wh="Work people use",
-    z=("Zegin: the pharmacy app, web shop and admin dashboard", ["At the pharmacy company Zegin I develop and maintain the mobile app and the e-commerce platform. I also design and build internal applications, including a mobile admin dashboard.", "In November 2026 we presented the app at the E-commerce Conference in Skopje, where I showed it to visitors and collected their feedback."], [("When", "February 2026 to present"), ("Built with", "Flutter, React, Java Spring Boot, Oracle, PostgreSQL")], "Zegin’s stand banner promoting the mobile app, with App Store and Google Play badges"),
-    k=("Kiimo: a self-checkout that went live", ["Kiimo was Zegin’s outsourcing partner. I implemented a self-checkout application there that was put into production.", "Alongside it I maintained, refactored and extended the existing applications, and collected feedback directly from the client."], [("When", "July 2024 to December 2025")]),
-    till=["Self-checkout", ("Interface", "React, Angular"), ("Service", "Java Spring Boot"), ("Database", "Oracle SQL"), ("Status", "In production")],
-    m=("MKLearner: Macedonian, taught by a phone", ["Macedonian is often missing from the big language apps. For my degree thesis I built one that teaches it, with a level map, daily streaks, a leaderboard and quizzes generated through the OpenAI API."], [("When", "Thesis defended December 2024"), ("Built with", "Flutter, Firebase, Python, OpenAI API")], "See it on the Amazon Appstore", "Dimitrija presenting MKLearner on a projector at his thesis defence"),
-    mh="Smaller projects",
-    more=[("Urban Nest", "Marketplace for reselling furniture between people. Python, Django, Bootstrap.", [("Live", "https://dimitrija.pythonanywhere.com/"), ("Code", GITHUB + "/urban-nest")]),
-          ("PulseEco Forecaster", "Air pollution forecasts as a web app. Python, Streamlit.", [("Live", "https://air-forecasting-app.streamlit.app/"), ("Code", GITHUB + "/eestec-challenge")]),
-          ("Food price prediction", "Machine learning models for food prices, in collaboration with the FAO of the United Nations. Python.", []),
-          ("Online IT Store", "Computer and tech shop. C#, ASP.NET, Bootstrap.", [("Code", GITHUB + "/online-it-store")]),
-          ("Galaxy Invaders", "An arcade shooter that runs in the browser. JavaScript.", [("Play", "https://dimitrijat.github.io/galaxy-invaders")])],
-    th="Focus, further out", tp="When I’m not building software I travel with a camera. These are in order of distance from home, the way a lens is marked: nearest first, infinity last.",
-    insta="More on Instagram", camalt="Dimitrija photographing snowy mountains and a winding lake", km="km", strip="Travel photos by distance from Skopje",
-    moon=("The Moon", "Four black and white strips: a zebra crossing, birds, stars and the Moon"),
+    name=("Dimitrija", "Timeski"),
+    title="Dimitrija Timeski, full-stack developer",
+    desc="Full-stack developer in Skopje working in Flutter, React, Java Spring Boot, Oracle and PostgreSQL, with AI tools like Claude in the daily workflow.",
+    nav=[("#work", "Work"), ("#ai", "AI"), ("#background", "Background"), ("#contact", "Contact")], other="Македонски", skip="Skip to content",
+    lead="Full-stack developer in Skopje. I build mobile and web products end to end, and I use AI tools like Claude every day to do it.",
+    email="Email me", cv="Download CV", portrait="Portrait of Dimitrija Timeski, smiling and looking up",
+    lab=dict(h="I work with AI every day. This page is an example.", p="It was built with Claude, down to this small neural network that reads Macedonian letters. Draw a capital, or pick one below.",
+        hint="Draw here", clear="Clear", maps="What it sees|8 edge maps|16 shape maps", pad="Drawing area for one capital letter", viz="Activity in the network’s layers while it reads the letter", abc="Letters the network can answer; choose one to have it written",
+        note=f"Claude wrote and trained the network for this page. It has {WEIGHTS:,} weights and runs in your browser, so nothing you draw is sent anywhere. It learned from synthetic pen strokes, so unusual handwriting can still fool it.", fail="The network could not load. Reload the page to try again."),
+    thesis=("Degree thesis", "MKLearner", "A mobile app that teaches Macedonian, with quizzes generated through the OpenAI API. Flutter, Firebase, Python. Defended December 2024.", "On the Amazon Appstore"),
+    learn=("Courses and certificates", [("Generative AI", "EESTech Challenge certificate"), ("Deep learning", "Course in TensorFlow and PyTorch"), ("Big data in Python", "HPC.mk certificate, 2023"), ("Hadoop, Spark and Flink", "Courses in Map/Reduce and stream processing")]),
+    wh="In production",
+    z=("Zegin: the pharmacy app, web shop and admin dashboard", ["I develop and maintain Zegin’s mobile app and e-commerce platform. I also design and build internal applications, including a mobile admin dashboard.", "In November 2026 we presented the app at the E-commerce Conference in Skopje, where I showed it to visitors and collected their feedback."], "February 2026 to present", "Flutter, React, Java Spring Boot, Oracle, PostgreSQL", "The Zegin pharmacy app open on a phone at the company’s conference stand", "Zegin’s stand banner promoting the mobile app"),
+    k=("Kiimo: a self-checkout that went live", ["At Kiimo, Zegin’s outsourcing partner, I implemented a self-checkout application that was put into production.", "I also maintained and extended Zegin’s enterprise software: backend logic, Oracle SQL optimisation, and front ends in React and Angular. Feedback came to me directly from the client."], "July 2024 to December 2025", "React, Angular, Java Spring Boot, Oracle SQL"),
+    till=("Vitamin C", "Plasters", "Sun cream", "Total", "Drawing, not the real interface", "A drawing of a self-checkout till scanning a box and printing a receipt"),
     bh="Background", eh="Experience and education",
-    time=[("February 2026 to present", "Zegin", "Software programmer"), ("July 2024 to December 2025", "Kiimo", "Full-stack software developer"), ("2020 to 2024", "Faculty of Computer Science and Engineering, Skopje", "BSc in computer science and engineering, Application of Information Technologies. Average grade 8.92 out of 10."), ("2015 to 2019", "SETU “Mihajlo Pupin”, Skopje", "Electrical technician, computer technology and automation")],
-    sh="Tools", tools=[("Backend", "Java, Spring Boot"), ("Mobile", "Flutter, Dart"), ("Web", "React, MUI, Angular"), ("Data", "Oracle, PL/SQL, PostgreSQL"), ("Testing", "JUnit, Selenium"), ("Delivery", "Docker, Jenkins, GitHub Actions"), ("Design", "Figma, Excalidraw")],
+    time=[("February 2026 to present", "Zegin", "Software programmer"), ("July 2024 to December 2025", "Kiimo", "Full-stack software developer"), ("2020 to 2024", "Faculty of Computer Science and Engineering, Skopje", "BSc, Application of Information Technologies. Average grade 8.92 out of 10."), ("2015 to 2019", "SETU “Mihajlo Pupin”, Skopje", "Electrical technician, computer technology and automation")],
+    sh="Tools", tools=[("Backend", "Java Spring Boot, C# .NET, Python Django"), ("Mobile", "Flutter, Kotlin"), ("Web", "React, Angular, MUI, Tailwind"), ("Databases", "Oracle, PL/SQL, PostgreSQL"), ("Architecture", "Onion, MVC, REST"), ("Testing", "JUnit, Selenium"), ("Delivery", "Docker, Jenkins, GitHub Actions"), ("Design", "Figma, Excalidraw"), ("AI", "Claude, OpenAI API")],
     lh="Languages", langs=[("Macedonian", "Native"), ("English", "C2"), ("German", "B1")],
-    hh="Building something? Write to me.", hp="Tell me what you’re building and which layer needs work. English, Macedonian or German all work.",
+    oh="Away from the desk", op="I travel with a camera.", insta="Photos on Instagram",
+    hh=("Building something?", "Write to me."), hp="Tell me what you’re making and where it’s stuck. English, Macedonian or German all work.",
 ),
 "mk": dict(
-    name="Димитрија<br>Тимески", plain="Димитрија Тимески",
-    title="Димитрија Тимески, full-stack програмер во Скопје",
-    desc="Full-stack програмер во Скопје: Flutter, React, Java Spring Boot, Oracle и PostgreSQL. Аптекарска апликација, веб-продавница и самонаплата во продукција.",
-    nav=[("#work", "Работа"), ("#travel", "Патувања"), ("#contact", "Контакт")], other="English", skip="Оди на содржината",
-    lead="Full-stack програмер од Скопје. Ја градам апликацијата во рацете на корисникот, сервисот зад неа и базата под нив.",
-    email="Пиши ми", cv="Преземи CV", portrait="Димитрија Тимески насмеан, гледа нагоре, под зелена лоза",
-    facts=[("Самонаплата, во продукција", "Апликација што ја изработив за Зегин додека работев во Kiimo."), ("Аптекарска апликација", "Мобилната апликација на Зегин, на App Store и Google Play."), ("Апликација за јазици", "MKLearner, мојата дипломска работа, на Amazon Appstore.")],
-    fh="Изостри го секој слој", fp="Повеќето функционалности минуваат низ сите слоеви на еден производ. Заврти го прстенот и види ги четирите во кои работам.",
-    ring="Растојание на фокус",
-    layers=[("Телефон", "Flutter. Корисничката апликација на Зегин и мобилен админ-панел."), ("Интерфејс", "React и Angular. Веб-продавница и интерни деловни алатки."), ("Сервис", "Java и Spring Boot. REST API, onion архитектура, JUnit."), ("База", "Oracle и PostgreSQL. Шемите и SQL-барањата под сè.")],
-    note="Кодот на плочите е напишан за оваа страница и не е код од клиент.",
-    appalt="Апликацијата на Зегин отворена на телефон на штандот на конференцијата",
-    wh="Софтвер што се користи",
-    z=("Зегин: аптекарска апликација, веб-продавница и админ-панел", ["Во Зегин ги развивам и одржувам мобилната апликација и платформата за е-трговија. Дизајнирам и градам и интерни апликации, меѓу кои и мобилен админ-панел.", "Во ноември 2026 ја претставивме апликацијата на Конференцијата за е-трговија во Скопје, каде што им ја покажав на посетителите и собирав повратни информации."], [("Период", "февруари 2026 до денес"), ("Технологии", "Flutter, React, Java Spring Boot, Oracle, PostgreSQL")], "Банерот на Зегин за мобилната апликација, со ознаки за App Store и Google Play"),
-    k=("Kiimo: самонаплата што профункционира", ["Kiimo беше надворешен партнер на Зегин. Таму изработив апликација за самонаплата што беше пуштена во продукција.", "Паралелно ги одржував, рефакторирав и проширував постојните апликации и собирав повратни информации директно од клиентот."], [("Период", "јули 2024 до декември 2025")]),
-    till=["Самонаплата", ("Интерфејс", "React, Angular"), ("Сервис", "Java Spring Boot"), ("База", "Oracle SQL"), ("Статус", "Во продукција")],
-    m=("MKLearner: македонски јазик, од телефон", ["Македонскиот често го нема во големите апликации за јазици. За дипломската работа изработив апликација што го учи, со мапа на нивоа, дневни низи, табела на натпреварувачи и квизови генерирани преку OpenAI API."], [("Кога", "Одбрането во декември 2024"), ("Технологии", "Flutter, Firebase, Python, OpenAI API")], "Види ја на Amazon Appstore", "Димитрија ја претставува MKLearner на одбраната на дипломската работа"),
-    mh="Помали проекти",
-    more=[("Urban Nest", "Огласник за препродажба на мебел меѓу корисници. Python, Django, Bootstrap.", [("Отвори", "https://dimitrija.pythonanywhere.com/"), ("Код", GITHUB + "/urban-nest")]),
-          ("PulseEco Forecaster", "Прогноза на загаденоста на воздухот како веб-апликација. Python, Streamlit.", [("Отвори", "https://air-forecasting-app.streamlit.app/"), ("Код", GITHUB + "/eestec-challenge")]),
-          ("Предвидување цени на храна", "Модели за машинско учење, во соработка со ФАО при Обединетите нации. Python.", []),
-          ("Online IT Store", "Продавница за компјутери и техника. C#, ASP.NET, Bootstrap.", [("Код", GITHUB + "/online-it-store")]),
-          ("Galaxy Invaders", "Аркадна игра во прелистувач. JavaScript.", [("Играј", "https://dimitrijat.github.io/galaxy-invaders")])],
-    th="Фокус, подалеку", tp="Кога не градам софтвер, патувам со фотоапарат. Фотографиите се подредени по растојание од дома, како ознаките на објектив: најблиското прво, бесконечноста на крај.",
-    insta="Повеќе на Instagram", camalt="Димитрија фотографира снежни планини и езеро", km="км", strip="Фотографии од патувања по растојание од Скопје",
-    moon=("Месечината", "Четири црно-бели ленти: пешачки премин, птици, ѕвезди и Месечината"),
+    name=("Димитрија", "Тимески"),
+    title="Димитрија Тимески, full-stack програмер",
+    desc="Full-stack програмер во Скопје: Flutter, React, Java Spring Boot, Oracle и PostgreSQL, со AI алатки како Claude во секојдневната работа.",
+    nav=[("#work", "Работа"), ("#ai", "AI"), ("#background", "Биографија"), ("#contact", "Контакт")], other="English", skip="Оди на содржината",
+    lead="Full-stack програмер од Скопје. Градам мобилни и веб-производи од почеток до крај, и секој ден користам AI алатки како Claude.",
+    email="Пиши ми", cv="Преземи CV", portrait="Портрет на Димитрија Тимески, насмеан, гледа нагоре",
+    lab=dict(h="Секој ден работам со AI. Оваа страница е пример.", p="Изработена е со Claude, заедно со оваа мала невронска мрежа што чита македонски букви. Нацртај голема буква или избери една подолу.",
+        hint="Цртај тука", clear="Избриши", maps="Што гледа|8 мапи на рабови|16 мапи на форми", pad="Поле за цртање една голема буква", viz="Активност во слоевите на мрежата додека ја чита буквата", abc="Букви што мрежата ги препознава; избери една за да се напише",
+        note=f"Claude ја напиша и ја обучи мрежата за оваа страница. Има {WEIGHTS:,} тежини и работи во твојот прелистувач, па ништо од нацртаното не се испраќа никаде. Учела од синтетички потези, па необичен ракопис сè уште може да ја збуни.".replace(",055", ".055"), fail="Мрежата не се вчита. Освежи ја страницата и обиди се повторно."),
+    thesis=("Дипломска работа", "MKLearner", "Мобилна апликација што учи македонски, со квизови генерирани преку OpenAI API. Flutter, Firebase, Python. Одбранета во декември 2024.", "На Amazon Appstore"),
+    learn=("Курсеви и сертификати", [("Генеративна AI", "Сертификат од EESTech Challenge"), ("Длабоко учење", "Курс со TensorFlow и PyTorch"), ("Големи податоци во Python", "Сертификат од HPC.mk, 2023"), ("Hadoop, Spark и Flink", "Курсеви за Map/Reduce и проточни податоци")]),
+    wh="Во продукција",
+    z=("Зегин: аптекарска апликација, веб-продавница и админ-панел", ["Ги развивам и одржувам мобилната апликација и платформата за е-трговија на Зегин. Дизајнирам и градам и интерни апликации, меѓу кои и мобилен админ-панел.", "Во ноември 2026 ја претставивме апликацијата на Конференцијата за е-трговија во Скопје, каде што им ја покажав на посетителите и собирав повратни информации."], "Февруари 2026 до денес", "Flutter, React, Java Spring Boot, Oracle, PostgreSQL", "Апликацијата на Зегин отворена на телефон на штандот на конференцијата", "Банерот на Зегин за мобилната апликација"),
+    k=("Kiimo: самонаплата што профункционира", ["Во Kiimo, надворешен партнер на Зегин, изработив апликација за самонаплата што беше пуштена во продукција.", "Го одржував и проширував и деловниот софтвер на Зегин: бекенд логика, оптимизација на Oracle SQL и интерфејси во React и Angular. Повратните информации ги добивав директно од клиентот."], "Јули 2024 до декември 2025", "React, Angular, Java Spring Boot, Oracle SQL"),
+    till=("Витамин Ц", "Фластери", "Крема", "Вкупно", "Цртеж, не вистинскиот интерфејс", "Цртеж на каса за самонаплата што скенира кутија и печати сметка"),
     bh="Биографија", eh="Искуство и образование",
-    time=[("Февруари 2026 до денес", "Зегин", "Програмер"), ("Јули 2024 до декември 2025", "Kiimo", "Full-stack програмер"), ("2020 до 2024", "Факултет за информатички науки и компјутерско инженерство, Скопје", "Дипломиран инженер, насока Примена на информациски технологии. Просек 8,92 од 10."), ("2015 до 2019", "СЕТУ „Михајло Пупин“, Скопје", "Електротехничар за компјутерска техника и автоматика")],
-    sh="Алатки", tools=[("Бекенд", "Java, Spring Boot"), ("Мобилно", "Flutter, Dart"), ("Веб", "React, MUI, Angular"), ("Податоци", "Oracle, PL/SQL, PostgreSQL"), ("Тестирање", "JUnit, Selenium"), ("Испорака", "Docker, Jenkins, GitHub Actions"), ("Дизајн", "Figma, Excalidraw")],
+    time=[("Февруари 2026 до денес", "Зегин", "Програмер"), ("Јули 2024 до декември 2025", "Kiimo", "Full-stack програмер"), ("2020 до 2024", "Факултет за информатички науки и компјутерско инженерство, Скопје", "Дипломиран инженер, Примена на информациски технологии. Просек 8,92 од 10."), ("2015 до 2019", "СЕТУ „Михајло Пупин“, Скопје", "Електротехничар за компјутерска техника и автоматика")],
+    sh="Алатки", tools=[("Бекенд", "Java Spring Boot, C# .NET, Python Django"), ("Мобилно", "Flutter, Kotlin"), ("Веб", "React, Angular, MUI, Tailwind"), ("Бази", "Oracle, PL/SQL, PostgreSQL"), ("Архитектура", "Onion, MVC, REST"), ("Тестирање", "JUnit, Selenium"), ("Испорака", "Docker, Jenkins, GitHub Actions"), ("Дизајн", "Figma, Excalidraw"), ("AI", "Claude, OpenAI API")],
     lh="Јазици", langs=[("Македонски", "Мајчин"), ("Англиски", "C2"), ("Германски", "B1")],
-    hh="Градите нешто? Пишете ми.", hp="Кажете ми што градите и кој слој бара работа. Може на македонски, англиски или германски.",
+    oh="Надвор од работа", op="Патувам со фотоапарат.", insta="Фотографии на Instagram",
+    hh=("Градите нешто?", "Пишете ми."), hp="Кажете ми што правите и каде е заглавено. Може на македонски, англиски или германски.",
 ),
 }
-
-# <i> marks keywords, <u> marks strings and names
-CODE = ["""<i>function</i> <u>Basket</u>({ items }) {
-  <i>const</i> total = useTotal(items);
-
-  <i>return</i> (
-    &lt;<u>Panel</u>&gt;
-      {items.map(item =&gt; (
-        &lt;<u>Line</u> key={item.id}
-              {...item} /&gt;
-      ))}
-      &lt;<u>Pay</u> amount={total} /&gt;
-    &lt;/<u>Panel</u>&gt;
-  );
-}""", """<i>@RestController</i>
-<i>class</i> <u>CheckoutController</u> {
-
-  <i>private final</i> Checkout till;
-
-  <i>@PostMapping</i>(<u>"/orders"</u>)
-  Receipt pay(<i>@Valid @RequestBody</i>
-              Basket basket) {
-    <i>return</i> till.complete(basket);
-  }
-}""", """<i>SELECT</i> p.name,
-       s.quantity
-<i>FROM</i>   product p
-<i>JOIN</i>   stock s
-  <i>ON</i>   s.product_id = p.id
-<i>WHERE</i>  p.barcode = <u>:barcode</u>
-  <i>AND</i>  s.quantity &gt; 0
-<i>FOR UPDATE OF</i> s.quantity;"""]
-
-
-def distance(lat, lon):
-    a, b, c, d = map(math.radians, (*SKOPJE, lat, lon))
-    h = math.sin((c - a) / 2) ** 2 + math.cos(a) * math.cos(c) * math.sin((d - b) / 2) ** 2
-    return 12742 * math.asin(math.sqrt(h))
 
 
 def webp_size(path):
@@ -153,12 +84,41 @@ def webp_size(path):
     return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
 
 
+def edge(a, b):
+    """A strip where dots of colour b grow until they close over colour a."""
+    dots = []
+    for i, r in enumerate((1.2, 2.4, 3.7, 5.1, 6.5, 8, 9.6, 13)):
+        for x in ((9,) if i % 2 else (0, 18)):
+            dots.append(f"radial-gradient(circle at {x}px 9px,var(--{b}) {r}px,#0000 {r + .7:.1f}px) 0 {i * 15}px/18px 18px repeat-x")
+    return f'<div class="edge" aria-hidden="true" style="background:{",".join(dots)},var(--{a})"></div>'
+
+
+def kiosk(t):
+    a, b, c, total, _, alt = t
+    bars = lambda x, y, h: "".join(f'<path d="M{x + o} {y}v{h}" stroke-width="{w}"/>' for o, w in ((0, 3), (6, 2), (11, 5), (18, 2), (23, 3), (30, 6), (37, 2), (42, 4), (48, 2)))
+    line = lambda y, n, p, z="", w=600: f'<text x="0" y="{y}" font-weight="{w}"{z}>{n}</text><text x="214" y="{y}" text-anchor="end" font-weight="{w}"{z}>{p}</text>'
+    return f"""<svg viewBox="0 0 640 660" role="img" aria-label="{escape(alt)}" font-family="Flex,sans-serif">
+<ellipse cx="320" cy="640" rx="290" ry="16" fill="#14100e" opacity=".22"/>
+<path d="M286 380h70v212h-70z" fill="#14100e"/><path d="M286 380h22v212h-22z" fill="#3a302c"/><path d="M196 590h250l24 46H172z" fill="#14100e"/><path d="M196 590h250l4 9H192z" fill="#4b3f3a"/>
+<rect x="118" y="24" width="408" height="374" rx="22" fill="#14100e"/><path d="M140 24h12v374h-12a22 22 0 0 1-22-22V46a22 22 0 0 1 22-22z" fill="#3a302c"/>
+<rect x="150" y="48" width="352" height="300" rx="6" fill="#fff"/><path d="M150 54a6 6 0 0 1 6-6h340a6 6 0 0 1 6 6v46H150z" fill="#ffd21e"/>
+<text x="174" y="82" font-size="24" font-weight="900" fill="#14100e">3</text><circle cx="470" cy="74" r="9" fill="#14100e"/><circle cx="444" cy="74" r="9" fill="#14100e"/><circle cx="418" cy="74" r="9" fill="#14100e"/>
+<g font-size="21" fill="#14100e" transform="translate(174 0)">{line(144, a, "240").replace('x="214"', 'x="304"')}{line(186, b, "95").replace('x="214"', 'x="304"')}{line(228, c, "610").replace('x="214"', 'x="304"')}<path d="M0 252h304" stroke="#14100e" stroke-width="2"/></g>
+<text x="174" y="304" font-size="34" font-weight="900" fill="#14100e">{total}</text><text x="478" y="304" font-size="34" font-weight="900" text-anchor="end" fill="#14100e">945</text>
+<circle cx="326" cy="373" r="7" fill="#3a302c"/>
+<path d="M100 470h440v44H100z" fill="#14100e"/><path d="M100 470h440v10H100z" fill="#4b3f3a"/><path d="M262 470h116l-14 10h-88z" fill="#fff"/>
+<path class="beam" d="M276 470 236 392h168l-40 78z" fill="#ffd21e" opacity=".9"/>
+<g class="item"><path d="M262 412h104v58H262z" fill="#fff"/><path d="M262 412h104l14-14H276z" fill="#ffe98f"/><path d="M366 412l14-14v58l-14 14z" fill="#d9b200"/><g stroke="#14100e">{bars(289, 424, 34)}</g></g>
+<path d="M452 514h64v8h-64z" fill="#000"/><clipPath id="slot"><path d="M440 519h90v130h-90z"/></clipPath>
+<g clip-path="url(#slot)"><g class="roll"><path d="M458 500h52v108l-6.500-6-6.500 6-6.500-6-6.500 6-6.500-6-6.500 6-6.500-6-6.500 6z" fill="#fff"/><path d="M466 534h36M466 546h26M466 558h36M466 570h20" stroke="#14100e" stroke-width="4"/><path d="M466 586h36" stroke="#ff4a2b" stroke-width="6"/></g></g>
+</svg>"""
+
+
 def page(lang):
     t, up = T[lang], "" if lang == "en" else "../"
-    A = up + "assets"
-    e = escape
-    other = "mk/" if lang == "en" else "../"
-    url = SITE + ("" if lang == "en" else "mk/")
+    A, e = up + "assets", escape
+    en = lang == "en"
+    url = SITE + ("" if en else "mk/")
 
     def img(name, widths, sizes, alt, extra='loading="lazy" decoding="async"'):
         w, h = webp_size(ROOT / f"assets/img/{name}-{widths[-1]}.webp")
@@ -167,23 +127,18 @@ def page(lang):
 
     def photo(name, alt):
         w, h = webp_size(ROOT / f"assets/travel/{name}.webp")
-        return f'<img src="{A}/travel/{name}.webp" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async">'
+        return f'<li><img src="{A}/travel/{name}.webp" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async"></li>'
 
     paras = lambda ps: "".join(f"<p>{e(p)}</p>" for p in ps)
     dl = lambda rows: "<dl>" + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in rows) + "</dl>"
-    stops = sorted((distance(la, lo), f, en if lang == "en" else mk) for f, la, lo, en, mk in PLACES)
-    strip = "".join(f'<li>{photo(f, alt)}<span class="scale"></span><b>{round(d, -1):.0f} {t["km"]}</b><span class="pl">{e(pl)}</span></li>' for d, f, (pl, alt) in stops)
-    strip += f'<li>{photo("monochrome", t["moon"][1])}<span class="scale"></span><b>∞</b><span class="pl">{t["moon"][0]}</span></li>'
-    planes = f'<div class="plane" style="--i:0">{img("zegin-app", [480, 900], "(max-width:860px) 70vw, 33vw", t["appalt"])}</div>'
-    planes += "".join(f'<div class="plane" style="--i:{i}" aria-hidden="true"><pre>{c}</pre></div>' for i, c in enumerate(CODE, 1))
-    person = {"@context": "https://schema.org", "@type": "Person", "name": t["plain"], "jobTitle": "Full-stack developer", "url": SITE,
+    person = {"@context": "https://schema.org", "@type": "Person", "name": " ".join(t["name"]), "jobTitle": "Full-stack developer", "url": SITE,
               "image": SITE + "assets/img/portrait-800.webp", "email": "mailto:" + EMAIL, "address": {"@type": "PostalAddress", "addressLocality": "Skopje", "addressCountry": "MK"},
-              "alumniOf": "Faculty of Computer Science and Engineering, Skopje", "knowsAbout": ["Java", "Spring Boot", "Flutter", "React", "Angular", "Oracle", "PostgreSQL"],
+              "worksFor": {"@type": "Organization", "name": "Zegin"}, "alumniOf": "Faculty of Computer Science and Engineering, Skopje",
+              "knowsAbout": ["Java", "Spring Boot", "Flutter", "React", "Angular", "Oracle", "PostgreSQL", "Python"],
               "knowsLanguage": ["mk", "en", "de"], "sameAs": [LINKEDIN, GITHUB, INSTAGRAM]}
-    css = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", (ROOT / "src/style.css").read_text())).replace("ASSETS", A)
-    sub = "latin" if lang == "en" else "cyrillic"
-    links = f'<a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a><a href="{INSTAGRAM}">Instagram</a>'
-    z, ki, m = t["z"], t["k"], t["m"]
+    css = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", (ROOT / "src/style.css").read_text(), flags=re.S)).replace("ASSETS", A)
+    L, z, k, th = t["lab"], t["z"], t["k"], t["thesis"]
+    full = " ".join(t["name"])
     return f"""<!DOCTYPE html>
 <html lang="{lang}" class="{lang}">
 <head>
@@ -194,59 +149,66 @@ def page(lang):
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en" href="{SITE}"><link rel="alternate" hreflang="mk" href="{SITE}mk/"><link rel="alternate" hreflang="x-default" href="{SITE}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(t["title"])}"><meta property="og:description" content="{e(t["desc"])}"><meta property="og:image" content="{SITE}assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f3a2c">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ff4a2b">
 <link rel="icon" href="{A}/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="{A}/fonts/sofia-sans-extra-condensed-{sub}-wght-normal.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="{A}/fonts/sofia-sans-{sub}-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{A}/fonts/flex-{"latin" if en else "cyrillic"}.woff2">
 <style>{css}</style>
 <script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>
-<script defer src="{A}/main.js"></script>
+<script defer src="{A}/main.js"></script><script defer src="{A}/net.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">{t["skip"]}</a>
 <header class="hero">
-<nav class="top">{"".join(f'<a href="{h}">{n}</a>' for h, n in t["nav"])}<a class="lang" href="{other}" hreflang="{"mk" if lang == "en" else "en"}" lang="{"mk" if lang == "en" else "en"}">{t["other"]}</a></nav>
-<div class="say"><h1>{t["name"]}</h1><p>{e(t["lead"])}</p><div class="acts"><a class="btn" href="mailto:{EMAIL}">{t["email"]}</a><a class="btn ghost" href="{up}CV.pdf">{t["cv"]}</a></div></div>
-<div class="pic">{img("portrait", [480, 800], "(max-width:860px) 100vw, 46vw", t["portrait"], 'fetchpriority="high"')}</div>
+<div class="pic">{img("portrait", [480, 800], "(max-width:860px) 132vw, 80vw", t["portrait"], 'fetchpriority="high"')}</div><canvas aria-hidden="true"></canvas>
+<nav class="top">{"".join(f'<a href="{h}">{n}</a>' for h, n in t["nav"])}<a class="lang" href="{"mk/" if en else "../"}" hreflang="{"mk" if en else "en"}" lang="{"mk" if en else "en"}">{t["other"]}</a></nav>
+<h1><span>{t["name"][0]}</span> <span>{t["name"][1]}</span></h1>
+<div class="say"><p>{e(t["lead"])}</p><div class="acts"><a class="btn" href="mailto:{EMAIL}">{t["email"]}</a><a class="btn line" href="{up}CV.pdf">{t["cv"]}</a></div></div>
 </header>
 <main id="main">
-<div class="facts"><ul class="wrap">{"".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in t["facts"])}</ul></div>
-
-<section class="focus band" style="--f:0;--gap:clamp(150px,24vw,330px)"><div class="wrap">
-<header><h2>{t["fh"]}</h2><p>{e(t["fp"])}</p></header>
-<div class="stage">{planes}</div>
-<div class="ring"><div class="knurl"></div><div class="marks" aria-hidden="true">{"".join(f'<span style="--i:{i}">{a}</span>' for i, (a, _) in enumerate(t["layers"]))}</div><div class="needle"></div><input type="range" min="0" max="3" step="1" value="0" aria-label="{t["ring"]}"></div>
-<div class="layers">{"".join(f'<button type="button" aria-pressed="{str(i == 0).lower()}"><b>{a}</b><span>{e(b)}</span></button>' for i, (a, b) in enumerate(t["layers"]))}</div>
-<p class="note">{e(t["note"])}</p>
-</div></section>
-
-<section class="band" id="work"><div class="wrap">
+{edge("red", "ink")}
+<section class="zegin ink band" id="work"><div class="wrap">
 <h2>{t["wh"]}</h2>
-<article class="case c1">{img("zegin-banner", [480, 800], "(max-width:860px) 90vw, 48vw", z[3])}<div><h3>{e(z[0])}</h3>{paras(z[1])}{dl(z[2])}</div></article>
-<article class="case c2"><div><h3>{e(ki[0])}</h3>{paras(ki[1])}{dl(ki[2])}</div><div class="till"><ol><li>{t["till"][0]}</li>{"".join(f"<li><span>{a}</span><span>{b}</span></li>" for a, b in t["till"][1:])}</ol></div></article>
-<article class="case c3">{img("mklearner", [720, 1400], "(max-width:1360px) 90vw, 1240px", m[4])}<div class="txt"><h3>{e(m[0])}</h3><div>{paras(m[1])}<p><a href="https://www.amazon.com/Dimitrija-MKLearner/dp/B0CX4DWKSR">{m[3]}</a></p><br>{dl(m[2])}</div></div></article>
-<div class="more"><h3>{t["mh"]}</h3><ul>{"".join(f'<li><b>{e(n)}</b><span>{e(d)}</span><span>{"".join(f"""<a href="{u}" aria-label="{a}: {e(n)}">{a}</a>""" for a, u in ls)}</span></li>' for n, d, ls in t["more"])}</ul></div>
+<div class="shots">{img("zegin-app", [480, 900], "(max-width:860px) 92vw, 60vw", z[4])}{img("zegin-banner", [480, 800], "(max-width:860px) 92vw, 30vw", z[5])}</div>
+<div class="cols"><h3>{e(z[0])}</h3><div>{paras(z[1])}<p class="by">{e(z[2])}. {e(z[3])}.</p></div></div>
 </div></section>
+{edge("ink", "red")}
+<section class="kiimo red band"><div class="wrap">
+<div><h3>{e(k[0]).replace("self-checkout", "<span class=nb>self-checkout</span>")}</h3>{paras(k[1])}<p class="by">{e(k[2])}. {e(k[3])}.</p></div>
+<div>{kiosk(t["till"])}<p class="cap">{t["till"][4]}</p></div>
+</div></section>
+{edge("red", "ink")}
+<section class="lab ink band" id="ai" data-fail="{e(L["fail"])}"><div class="wrap">
+<header><h2>{e(L["h"])}</h2><p class="lede">{e(L["p"])}</p></header>
+<div class="net">
+<div class="pad"><canvas role="img" aria-label="{e(L["pad"])}"></canvas><p>{L["hint"]}</p></div>
+<canvas id="maps" role="img" aria-label="{e(L["viz"])}" data-names="{e(L["maps"])}"></canvas>
+<div class="read" aria-hidden="true"><b>?</b><span>&nbsp;</span></div>
+</div>
+<div class="out"><canvas id="wires" aria-hidden="true"></canvas><div class="abc" role="group" aria-label="{e(L["abc"])}">{"".join(f'<button type="button" lang="mk">{c}</button>' for c in ABC)}</div></div>
+<footer><button type="button" class="btn line clear">{L["clear"]}</button><p>{e(L["note"])}</p></footer>
+<p class="skip" aria-live="polite"></p>
+</div></section>
+{edge("ink", "white")}
 
-<section class="travel band" id="travel">
-<div class="wrap"><header><div><h2>{t["th"]}</h2><p>{e(t["tp"])}</p><a class="btn ghost" href="{INSTAGRAM}">{t["insta"]}</a></div>{photo("camera", t["camalt"])}</header></div>
-<ul class="strip" tabindex="0" aria-label="{t["strip"]}">{strip}</ul>
-</section>
-
-<section class="band"><div class="wrap bg">
+<section class="band" id="background"><div class="wrap">
 <h2>{t["bh"]}</h2>
-<div><section><h3>{t["eh"]}</h3><ul class="time">{"".join(f"<li><span>{a}</span><div><b>{e(b)}</b><br>{e(c)}</div></li>" for a, b, c in t["time"])}</ul></section>
-<section><h3>{t["sh"]}</h3>{dl(t["tools"])}</section>
-<section><h3>{t["lh"]}</h3>{dl(t["langs"])}</section></div>
+<div class="bg"><div><h3>{t["eh"]}</h3><ul class="time">{"".join(f"<li><span>{a}</span><b>{e(b)}</b>{e(c)}</li>" for a, b, c in t["time"])}</ul></div>
+<div><h3>{t["sh"]}</h3>{dl(t["tools"])}</div></div>
+<div class="langs"><h3>{t["lh"]}</h3>{"".join(f"<p><b>{b}</b>{a}</p>" for a, b in t["langs"])}</div>
+<div class="learn"><h3>{th[0]}</h3><div><b>{th[1]}</b><p>{e(th[2])} <a href="{APPSTORE}">{th[3]}</a></p></div></div>
+<div class="learn"><h3>{t["learn"][0]}</h3><ul>{"".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in t["learn"][1])}</ul></div>
 </div></section>
 
-<section class="hire band" id="contact"><div class="wrap">
-<h2>{t["hh"]}</h2><p>{e(t["hp"])}</p>
+<section class="wrap"><div class="off"><div><h3>{t["oh"]}</h3><p>{t["op"]} <a href="{INSTAGRAM}">{t["insta"]}</a></p></div><ul>{"".join(photo(f, a if en else b) for f, a, b in PHOTOS)}</ul></div></section>
+
+{edge("white", "red")}
+<section class="hire red" id="contact"><div class="wrap band" style="padding-bottom:40px">
+<h2>{t["hh"][0]} <br>{t["hh"][1]}</h2><p class="lede">{e(t["hp"])}</p>
 <a class="mail" href="mailto:{EMAIL}">{EMAIL.replace("@", "<wbr>@")}</a>
-<div class="acts"><a class="btn" href="{LINKEDIN}">LinkedIn</a><a class="btn ghost" href="{up}CV.pdf">{t["cv"]}</a></div>
+<div class="acts"><a class="btn" href="{LINKEDIN}">LinkedIn</a><a class="btn line" href="{up}CV.pdf">{t["cv"]}</a></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 {t["plain"]}</span>{links}</div></footer>
+<footer class="ink"><div class="wrap foot"><span>© 2026 {full}</span><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a><a href="{INSTAGRAM}">Instagram</a></div></footer>
 </body>
 </html>
 """
@@ -255,20 +217,19 @@ def page(lang):
 def cv():
     """A4 CV from the same facts as the page. src/cv.mjs prints it to CV.pdf."""
     t, e = T["en"], escape
-    F = "../assets/fonts/sofia-sans"
-    job = lambda c, ps=None: f"<section><h3>{e(c[0])}</h3>" + "".join(f"<p>{e(p)}</p>" for p in c[1]) + "<p class=s>" + ". ".join(f"{e(a)}: {e(b)}" for a, b in c[2]) + "</p></section>"
-    rows = lambda r: "".join(f"<p><b>{e(a)}</b><br>{e(b)}</p>" for a, b in r)
+    z, k, th = t["z"], t["k"], t["thesis"]
+    job = lambda h, ps, by: f"<section><h3>{e(h)}</h3><p class=s>{e(by)}</p>" + "".join(f"<p>{e(p)}</p>" for p in ps) + "</section>"
+    inline = lambda r: "".join(f"<p><b>{e(a)}:</b> {e(b)}</p>" for a, b in r)
     edu = "".join(f"<p><b>{e(b)}</b><br>{e(c)}<br><span class=s>{e(a)}</span></p>" for a, b, c in t["time"][2:])
-    more = "".join(f"<p><b>{e(n)}.</b> {e(d)}</p>" for n, d, _ in t["more"][:3])
-    k = ("Full-stack software developer, Kiimo", t["k"][1], t["k"][2] + [("Built with", "React, Angular, Java Spring Boot, Oracle SQL")])
-    return f"""<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>CV, {t["plain"]}</title><style>
-@font-face{{font-family:S;src:url({F}-latin-wght-normal.woff2);font-weight:1 1000}}@font-face{{font-family:X;src:url({F}-extra-condensed-latin-wght-normal.woff2);font-weight:1 1000}}
-@page{{size:A4;margin:0}}*{{box-sizing:border-box}}body{{margin:0;font:10.4pt/1.42 S;color:#101916;-webkit-print-color-adjust:exact}}
-header{{background:#0f3a2c;color:#fff;padding:13mm 16mm 10mm;display:grid;grid-template-columns:1fr auto;align-items:end}}h1{{font:850 47pt/.86 X;margin:0 0 3mm}}header p{{margin:0}}header a{{color:#fff;text-decoration:none;display:block}}
-main{{display:grid;grid-template-columns:1fr 58mm;gap:12mm;padding:9mm 16mm}}h2{{font:800 19pt/1 X;margin:0 0 3mm;color:#0f3a2c}}h3{{font:800 15pt/1.05 X;margin:0 0 1.5mm}}p{{margin:0 0 2mm}}section{{margin-bottom:5mm}}.s{{color:#4b5a53}}
-</style><header><div><h1>{t["name"]}</h1><p>Full-stack software developer, Skopje</p></div><div><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:+38975218410">+389 75 218 410</a><a href="{SITE}">dimitrijat.github.io/personal-website</a><a href="{LINKEDIN}">LinkedIn: dimitrija-timeski</a><a href="{GITHUB}">github.com/DimitrijaT</a></div></header>
-<main><div><h2>Experience</h2>{job(("Software programmer, Zegin", *t["z"][1:]))}{job(k)}<h2>Projects</h2>{job(("MKLearner, degree thesis", *t["m"][1:]))}{more}</div>
-<div><section><h2>Tools</h2>{rows(t["tools"])}</section><section><h2>Education</h2>{edu}</section><section><h2>Languages</h2><p>{"<br>".join(f"{a}, {b}" for a, b in t["langs"])}</p></section></div></main></html>"""
+    return f"""<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>CV, Dimitrija Timeski</title><style>
+@font-face{{font-family:F;src:url(../assets/fonts/flex-latin.woff2);font-weight:100 1000;font-stretch:25% 151%}}
+@page{{size:A4;margin:0}}*{{box-sizing:border-box}}body{{margin:0;font:10pt/1.45 F;color:#14100e;-webkit-print-color-adjust:exact}}
+header{{background:#ff4a2b;padding:9mm 15mm 6mm}}h1{{font-size:62.5pt;font-weight:900;font-stretch:75%;line-height:.86;letter-spacing:-.02em;margin:0 0 5mm -.04em;color:#fff;white-space:nowrap}}
+header div{{display:grid;grid-template-columns:1fr auto;gap:10mm}}header p{{font-size:13pt;font-weight:700;line-height:1.25;margin:0;max-width:80mm}}header a{{color:inherit;text-decoration:none;display:block;font-weight:500}}
+main{{display:grid;grid-template-columns:1fr 60mm;gap:11mm;padding:6mm 15mm 0}}h2{{font-size:15pt;font-weight:900;font-stretch:90%;letter-spacing:-.02em;line-height:1;margin:0 0 3mm;padding-top:2.4mm;border-top:.7mm solid}}h3{{font-size:11pt;font-weight:800;line-height:1.1;margin:0 0 .6mm}}p{{margin:0 0 1.2mm}}section{{margin-bottom:3mm}}.s{{color:#5b524e}}a{{color:inherit}}
+</style><header><h1>Dimitrija Timeski</h1><div><p>Full-stack developer in Skopje</p><span><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:+38975218410">+389 75 218 410</a></span></div></header>
+<main><div><h2>Experience</h2>{job("Software programmer, Zegin", z[1], f"{z[2]}. {z[3]}")}{job("Full-stack software developer, Kiimo", k[1], f"{k[2]}. {k[3]}")}<h2>Degree thesis</h2><section><h3>{th[1]}</h3><p>{e(th[2])} <a href="{APPSTORE}">{th[3]}</a></p></section><h2>Courses and certificates</h2>{inline(t["learn"][1])}</div>
+<div><section><h2>Tools</h2>{inline(t["tools"])}</section><section><h2>Education</h2>{edu}</section><section><h2>Languages</h2><p>{", ".join(f"{a} ({b})" for a, b in t["langs"])}</p></section><section><h2>Links</h2><p><a href="{SITE}">dimitrijat.github.io/personal-website</a><br><a href="{GITHUB}">github.com/DimitrijaT</a><br><a href="{LINKEDIN}">linkedin.com/in/dimitrija-timeski</a></p></section></div></main></html>"""
 
 
 def redirect(path, to):
